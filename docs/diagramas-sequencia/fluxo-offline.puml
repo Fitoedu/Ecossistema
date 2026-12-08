@@ -1,0 +1,63 @@
+@startuml
+title EducaFito - Sequência de atendimento de requisições offline
+
+skinparam ParticipantPadding 18
+skinparam BoxPadding 8
+skinparam responseMessageBelowArrow true
+skinparam sequenceMessageAlign center
+
+actor Usuário
+participant "Interface Next.js" as UI
+participant "Service Worker" as SW
+database "Cache Storage API" as Cache
+database "IndexedDB" as IDB
+participant "Supabase / repositório web" as Remoto
+
+Usuário -> UI: Solicita trilha, ficha ou recurso multimídia
+UI -> SW: Requisição HTTP (fetch)
+activate SW
+SW -> SW: Intercepta e identifica o tipo de recurso
+
+alt Ativo estático ou multimídia (Cache First)
+  SW -> Cache: match(requisição)
+  activate Cache
+  Cache --> SW: Resposta encontrada ou cache miss
+  deactivate Cache
+  alt Ativo encontrado no cache
+    SW --> UI: Resposta local em cache
+  else Cache miss e conexão disponível
+    SW -> Remoto: GET do ativo
+    activate Remoto
+    Remoto --> SW: Resposta do repositório web
+    deactivate Remoto
+    SW -> Cache: Armazena cópia local
+    SW --> UI: Resposta remota
+  else Cache miss sem conexão
+    SW --> UI: Informa recurso indisponível offline
+  end
+else Dados estruturados
+  SW -> IDB: Consulta dados locais
+  activate IDB
+  IDB --> SW: Dados encontrados ou registro ausente
+  deactivate IDB
+  alt Dados encontrados no IndexedDB
+    SW --> UI: Dados locais
+  else Dados ausentes e conexão disponível
+    SW -> Remoto: Consulta dados no Supabase
+    activate Remoto
+    Remoto --> SW: Dados estruturados
+    deactivate Remoto
+    SW -> IDB: Persiste cópia local
+    SW --> UI: Dados consultados
+  else Dados ausentes sem conexão
+    SW --> UI: Informa dados indisponíveis offline
+  end
+end
+
+deactivate SW
+note over UI
+  A interface apresenta a resposta recebida;
+  sem rede e sem cópia, informa a indisponibilidade.
+end note
+scale max 1800x1250
+@enduml

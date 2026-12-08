@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1300" viewBox="0 0 1800 1300" role="img" aria-labelledby="title description">
+  <title id="title">Figura 4 — Diagrama de classes pedagógicas e fitossanitárias do EducaFito</title>
+  <desc id="description">Modelo conceitual com as classes Usuario, NivelPedagogico, Aula, ConteudoFitossanitario, ProgressoAula, TentativaQuiz e Certificado, incluindo atributos, operações, associações e multiplicidades.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155E43"/>
+      <stop offset="1" stop-color="#25805B"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#173B2D" flood-opacity=".08"/>
+    </filter>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #18372B; }
+      .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 2px; }
+      .title { font-size: 40px; font-weight: 750; letter-spacing: -.5px; }
+      .subtitle { font-size: 25px; fill: #62766B; }
+      .class-name { font-size: 27px; font-weight: 750; }
+      .stereotype { font-size: 18px; fill: #64796D; }
+      .member { font-size: 22px; fill: #294A39; }
+      .relation { font-size: 20px; font-weight: 600; fill: #52685C; }
+      .multiplicity { font-size: 19px; font-weight: 700; fill: #286B49; }
+      .note { font-size: 21px; fill: #52685C; }
+      .connector { fill: none; stroke: #438466; stroke-width: 2.5; }
+      .class-card { fill: #FFFFFF; stroke: #C8D9CC; stroke-width: 1.7; }
+      .class-header { fill: #EAF3EC; }
+      .divider { stroke: #DCE8DF; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1300" fill="#F5F8F5"/>
+  <circle cx="1700" cy="50" r="115" fill="#E9F1EB"/>
+  <circle cx="1700" cy="50" r="73" fill="#EFF5F0"/>
+
+  <text x="64" y="46" class="eyebrow" fill="#38815E">EDUCAFITO  /  MODELO DE DOMÍNIO</text>
+  <text x="64" y="94" class="title">Classes pedagógicas e fitossanitárias</text>
+  <text x="64" y="127" class="subtitle">Entidades, responsabilidades e multiplicidades do percurso formativo.</text>
+
+  <g class="connector">
+    <path d="M645 310H510"/>
+    <path d="M1155 310H1290"/>
+    <path d="M285 450V870"/>
+    <path d="M645 690L510 945"/>
+    <path d="M900 795V870"/>
+    <path d="M1155 700L1290 930"/>
+    <path d="M1155 1010H1290"/>
+  </g>
+
+  <text x="641" y="294" text-anchor="end" class="multiplicity">1</text>
+  <text x="515" y="294" class="multiplicity">1..*</text>
+  <text x="578" y="338" text-anchor="middle" class="relation">organiza</text>
+
+  <text x="1159" y="294" class="multiplicity">1</text>
+  <text x="1284" y="294" text-anchor="end" class="multiplicity">0..*</text>
+  <text x="1222" y="338" text-anchor="middle" class="relation">disponibiliza</text>
+
+  <text x="268" y="467" class="multiplicity">1</text>
+  <text x="268" y="861" class="multiplicity">0..*</text>
+  <rect x="302" y="626" width="148" height="34" rx="9" fill="#F5F8F5"/>
+  <text x="376" y="649" text-anchor="middle" class="relation">registra</text>
+
+  <text x="627" y="683" text-anchor="end" class="multiplicity">1</text>
+  <text x="521" y="937" class="multiplicity">0..*</text>
+  <rect x="506" y="787" width="145" height="34" rx="9" fill="#F5F8F5"/>
+  <text x="578" y="810" text-anchor="middle" class="relation">acompanha</text>
+
+  <text x="916" y="813" class="multiplicity">1</text>
+  <text x="916" y="861" class="multiplicity">0..*</text>
+  <rect x="913" y="818" width="118" height="33" rx="9" fill="#F5F8F5"/>
+  <text x="972" y="841" text-anchor="middle" class="relation">realiza</text>
+
+  <text x="1159" y="695" class="multiplicity">1</text>
+  <text x="1295" y="925" class="multiplicity">0..*</text>
+  <rect x="1180" y="774" width="111" height="34" rx="9" fill="#F5F8F5"/>
+  <text x="1235" y="797" text-anchor="middle" class="relation">recebe</text>
+
+  <text x="1159" y="994" class="multiplicity">1</text>
+  <text x="1295" y="994" class="multiplicity">0..1</text>
+  <rect x="1160" y="972" width="122" height="34" rx="9" fill="#F5F8F5"/>
+  <text x="1221" y="995" text-anchor="middle" class="relation">aprovada gera</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="180" width="450" height="270" rx="15" class="class-card"/>
+    <path d="M75 180H495Q510 180 510 195V240H60V195Q60 180 75 180Z" class="class-header"/>
+    <rect x="645" y="165" width="510" height="290" rx="15" class="class-card"/>
+    <path d="M660 165H1140Q1155 165 1155 180V225H645V180Q645 165 660 165Z" class="class-header"/>
+    <rect x="1290" y="180" width="445" height="290" rx="15" class="class-card"/>
+    <path d="M1305 180H1720Q1735 180 1735 195V240H1290V195Q1290 180 1305 180Z" class="class-header"/>
+
+    <rect x="645" y="510" width="510" height="285" rx="15" class="class-card"/>
+    <path d="M660 510H1140Q1155 510 1155 525V570H645V525Q645 510 660 510Z" class="class-header"/>
+
+    <rect x="60" y="870" width="450" height="270" rx="15" class="class-card"/>
+    <path d="M75 870H495Q510 870 510 885V930H60V885Q60 870 75 870Z" class="class-header"/>
+    <rect x="645" y="870" width="510" height="270" rx="15" class="class-card"/>
+    <path d="M660 870H1140Q1155 870 1155 885V930H645V885Q645 870 660 870Z" class="class-header"/>
+    <rect x="1290" y="870" width="445" height="270" rx="15" class="class-card"/>
+    <path d="M1305 870H1720Q1735 870 1735 885V930H1290V885Q1290 870 1305 870Z" class="class-header"/>
+  </g>
+
+  <text x="285" y="205" text-anchor="middle" class="stereotype">«entidade»</text>
+  <text x="285" y="232" text-anchor="middle" class="class-name">Aula</text>
+  <text x="85" y="255" class="member">- id: UUID</text>
+  <text x="85" y="282" class="member">- titulo: String</text>
+  <text x="85" y="309" class="member">- duracao: String</text>
+  <text x="85" y="336" class="member">- ordem: Integer</text>
+  <text x="85" y="363" class="member">- publicada: Boolean</text>
+  <line x1="60" y1="374" x2="510" y2="374" class="divider"/>
+  <text x="85" y="406" class="member">+ marcarConcluida(): void</text>
+
+  <text x="900" y="190" text-anchor="middle" class="stereotype">«entidade»</text>
+  <text x="900" y="217" text-anchor="middle" class="class-name">NivelPedagogico</text>
+  <text x="675" y="252" class="member">- id: UUID</text>
+  <text x="675" y="279" class="member">- nome: String</text>
+  <text x="675" y="306" class="member">- ordem: 1..4</text>
+  <text x="675" y="333" class="member">- descricao: String</text>
+  <line x1="645" y1="345" x2="1155" y2="345" class="divider"/>
+  <text x="675" y="378" class="member">+ listarAulas(): Aula[]</text>
+  <text x="675" y="407" class="member">+ listarFichas(): ConteudoFitossanitario[]</text>
+
+  <text x="1512" y="205" text-anchor="middle" class="stereotype">«entidade»</text>
+  <text x="1512" y="232" text-anchor="middle" class="class-name">ConteudoFitossanitario</text>
+  <text x="1320" y="267" class="member">- id: UUID</text>
+  <text x="1320" y="294" class="member">- cultura: String</text>
+  <text x="1320" y="321" class="member">- agenteCausal: String</text>
+  <text x="1320" y="348" class="member">- sintomas: String</text>
+  <text x="1320" y="375" class="member">- estrategiasMIP: String[]</text>
+  <line x1="1290" y1="386" x2="1735" y2="386" class="divider"/>
+  <text x="1320" y="418" class="member">+ buscarPorCultura(): List</text>
+
+  <text x="900" y="535" text-anchor="middle" class="stereotype">«entidade»</text>
+  <text x="900" y="562" text-anchor="middle" class="class-name">Usuario</text>
+  <text x="675" y="597" class="member">- id: UUID</text>
+  <text x="675" y="624" class="member">- nome: String</text>
+  <text x="675" y="651" class="member">- avatarUrl: String</text>
+  <text x="675" y="678" class="member">- perfil: String</text>
+  <line x1="645" y1="690" x2="1155" y2="690" class="divider"/>
+  <text x="675" y="723" class="member">+ consultarProgresso(): ProgressoAula[]</text>
+  <text x="675" y="752" class="member">+ listarCertificados(): Certificado[]</text>
+
+  <text x="285" y="895" text-anchor="middle" class="stereotype">«entidade associativa»</text>
+  <text x="285" y="922" text-anchor="middle" class="class-name">ProgressoAula</text>
+  <text x="85" y="957" class="member">- id: UUID</text>
+  <text x="85" y="984" class="member">- concluida: Boolean</text>
+  <text x="85" y="1011" class="member">- percentual: Integer</text>
+  <text x="85" y="1038" class="member">- dataConclusao: Date</text>
+  <line x1="60" y1="1049" x2="510" y2="1049" class="divider"/>
+  <text x="85" y="1081" class="member">+ registrarConclusao(): void</text>
+  <text x="85" y="1110" class="member">+ atualizarPercentual(): Integer</text>
+
+  <text x="900" y="895" text-anchor="middle" class="stereotype">«entidade associativa»</text>
+  <text x="900" y="922" text-anchor="middle" class="class-name">TentativaQuiz</text>
+  <text x="675" y="957" class="member">- id: UUID</text>
+  <text x="675" y="984" class="member">- categoria: String</text>
+  <text x="675" y="1011" class="member">- pontuacao: Float</text>
+  <text x="675" y="1038" class="member">- acertos / totalQuestoes: Integer</text>
+  <text x="675" y="1065" class="member">- realizadaEm: Date</text>
+  <line x1="645" y1="1076" x2="1155" y2="1076" class="divider"/>
+  <text x="675" y="1108" class="member">+ calcularResultado(): Float</text>
+  <text x="675" y="1129" class="member">+ estaAprovada(): Boolean</text>
+
+  <text x="1512" y="895" text-anchor="middle" class="stereotype">«entidade»</text>
+  <text x="1512" y="922" text-anchor="middle" class="class-name">Certificado</text>
+  <text x="1320" y="957" class="member">- id: UUID</text>
+  <text x="1320" y="984" class="member">- codigoValidacao: String</text>
+  <text x="1320" y="1011" class="member">- emitidoEm: Date</text>
+  <text x="1320" y="1038" class="member">- cargaHoraria: String</text>
+  <line x1="1290" y1="1049" x2="1735" y2="1049" class="divider"/>
+  <text x="1320" y="1081" class="member">+ emitir(): Certificado</text>
+  <text x="1320" y="1110" class="member">+ validar(codigo): Boolean</text>
+
+  <rect x="92" y="1170" width="1616" height="47" rx="11" fill="#EAF3EC"/>
+  <text x="900" y="1199" text-anchor="middle" class="note">Certificado recebido pelo usuário após a conclusão das aulas e a aprovação em uma tentativa de quiz.</text>
+  <text x="64" y="1250" class="note">Multiplicidades: 1 = um · 0..* = zero ou muitos · 1..* = um ou muitos · 0..1 = zero ou um</text>
+  <text x="64" y="1282" class="stereotype">Figura 4 · Diagrama de classes pedagógicas e fitossanitárias do EducaFito · Modelo conceitual</text>
+  <text x="1736" y="1282" text-anchor="end" class="stereotype">Fonte: Elaborado pelo autor.</text>
+</svg>

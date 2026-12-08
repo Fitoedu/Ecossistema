@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380" role="img" aria-labelledby="title description">
+  <title id="title">Figura 3 — Diagrama de sequência do atendimento offline no EducaFito</title>
+  <desc id="description">Diagrama compacto da requisição na interface Next.js, interceptação pelo Service Worker, consulta prioritária ao Cache Storage para ativos e ao IndexedDB para dados estruturados, busca remota quando necessário, persistência de cópia local e aviso se não há rede nem cópia.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155E43"/>
+      <stop offset="1" stop-color="#25805B"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#173B2D" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#438466"/>
+    </marker>
+    <marker id="return-arrow" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M10 0L0 5L10 10Z" fill="#75887D"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #18372B; }
+      .eyebrow { font-size: 19px; font-weight: 700; letter-spacing: 2px; }
+      .title { font-size: 40px; font-weight: 750; letter-spacing: -.5px; }
+      .subtitle { font-size: 25px; fill: #62766B; }
+      .participant { font-size: 25px; font-weight: 700; }
+      .section { font-size: 23px; font-weight: 750; letter-spacing: .3px; }
+      .message { font-size: 24px; fill: #294A39; }
+      .small { font-size: 22px; fill: #64796D; }
+      .call { stroke: #438466; stroke-width: 2.5; marker-end: url(#arrow); }
+      .reply { stroke: #75887D; stroke-width: 2.2; stroke-dasharray: 7 6; marker-end: url(#return-arrow); }
+      .lifeline { stroke: #C6D5CA; stroke-width: 1.7; stroke-dasharray: 6 8; }
+      .fragment { fill: #FFFFFF; fill-opacity: .55; stroke: #A8BDB0; stroke-width: 1.8; }
+      .branch { fill: #F7FAF7; stroke: #DAE6DC; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1380" fill="#F5F8F5"/>
+  <circle cx="1700" cy="50" r="115" fill="#E9F1EB"/>
+  <circle cx="1700" cy="50" r="73" fill="#EFF5F0"/>
+
+  <text x="64" y="46" class="eyebrow" fill="#38815E">EDUCAFITO  /  FLUXO DE REQUISIÇÕES</text>
+  <text x="64" y="94" class="title">Atendimento de recursos em modo offline</text>
+  <text x="64" y="127" class="subtitle">Cache local prioritário, busca remota sob demanda e fallback quando não há cópia.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="35" y="151" width="230" height="68" rx="13" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <rect x="335" y="151" width="230" height="68" rx="13" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <rect x="635" y="151" width="230" height="68" rx="13" fill="#EAF3EC" stroke="#DCE8DF"/>
+    <rect x="935" y="151" width="230" height="68" rx="13" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <rect x="1235" y="151" width="230" height="68" rx="13" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <rect x="1535" y="151" width="230" height="68" rx="13" fill="#FFFFFF" stroke="#DCE8DF"/>
+  </g>
+  <text x="150" y="192" text-anchor="middle" class="participant">Usuário</text>
+  <text x="450" y="192" text-anchor="middle" class="participant">Interface Next.js</text>
+  <text x="750" y="182" text-anchor="middle" class="participant">Service Worker</text>
+  <text x="750" y="205" text-anchor="middle" class="small">proxy de rede</text>
+  <text x="1050" y="182" text-anchor="middle" class="participant">Cache Storage</text>
+  <text x="1050" y="205" text-anchor="middle" class="small">ativos e multimídia</text>
+  <text x="1350" y="182" text-anchor="middle" class="participant">IndexedDB</text>
+  <text x="1350" y="205" text-anchor="middle" class="small">dados estruturados</text>
+  <text x="1650" y="182" text-anchor="middle" class="participant">Supabase /</text>
+  <text x="1650" y="205" text-anchor="middle" class="participant">repositório web</text>
+
+  <line x1="150" y1="219" x2="150" y2="1320" class="lifeline"/>
+  <line x1="450" y1="219" x2="450" y2="1320" class="lifeline"/>
+  <line x1="750" y1="219" x2="750" y2="1320" class="lifeline"/>
+  <line x1="1050" y1="219" x2="1050" y2="1320" class="lifeline"/>
+  <line x1="1350" y1="219" x2="1350" y2="1320" class="lifeline"/>
+  <line x1="1650" y1="219" x2="1650" y2="1320" class="lifeline"/>
+
+  <circle cx="76" cy="254" r="14" fill="#DCECE0"/>
+  <text x="76" y="261" text-anchor="middle" class="small" font-weight="700">1</text>
+  <line x1="150" y1="254" x2="450" y2="254" class="call"/>
+  <text x="300" y="244" text-anchor="middle" class="message">Solicita conteúdo</text>
+
+  <circle cx="76" cy="294" r="14" fill="#DCECE0"/>
+  <text x="76" y="301" text-anchor="middle" class="small" font-weight="700">2</text>
+  <line x1="450" y1="294" x2="750" y2="294" class="call"/>
+  <text x="600" y="284" text-anchor="middle" class="message">Requisição HTTP (fetch)</text>
+  <rect x="678" y="311" width="144" height="29" rx="14" fill="#DDEDE1"/>
+  <text x="750" y="333" text-anchor="middle" class="small" font-weight="700">3 · intercepta</text>
+
+  <rect x="55" y="354" width="1690" height="920" rx="16" class="fragment"/>
+  <path d="M55 370Q55 354 71 354H230V390H55Z" fill="#EAF3EC" stroke="#A8BDB0"/>
+  <text x="73" y="379" class="section" fill="#286B49">alt</text>
+  <text x="126" y="379" class="small">tipo de recurso solicitado</text>
+
+  <rect x="77" y="405" width="1646" height="425" rx="12" fill="#F8FBF8" stroke="#D6E3D8"/>
+  <rect x="77" y="405" width="1646" height="40" rx="12" fill="#EDF5EF"/>
+  <text x="101" y="433" class="section" fill="#286B49">[ativo estático ou multimídia]  ·  Cache First</text>
+
+  <circle cx="101" cy="474" r="13" fill="#E3EFE5"/>
+  <text x="101" y="481" text-anchor="middle" class="small" font-weight="700">4</text>
+  <line x1="750" y1="474" x2="1050" y2="474" class="call"/>
+  <text x="900" y="464" text-anchor="middle" class="message">match(requisição)</text>
+  <line x1="1050" y1="505" x2="750" y2="505" class="reply"/>
+  <text x="900" y="495" text-anchor="middle" class="message">Hit ou cache miss</text>
+
+  <rect x="101" y="522" width="1598" height="294" rx="10" class="fragment"/>
+  <path d="M101 534Q101 522 113 522H342V553H101Z" fill="#F1F6F2" stroke="#A8BDB0"/>
+  <text x="120" y="545" class="small" font-weight="700">alt · resultado da consulta</text>
+
+  <rect x="123" y="564" width="1554" height="49" rx="8" class="branch"/>
+  <text x="145" y="596" class="small" font-weight="700">[encontrado]</text>
+  <line x1="750" y1="590" x2="450" y2="590" class="reply"/>
+  <text x="600" y="580" text-anchor="middle" class="message">Devolve resposta em cache</text>
+
+  <line x1="123" y1="620" x2="1677" y2="620" stroke="#CBD9CE" stroke-width="1.5"/>
+  <text x="145" y="649" class="small" font-weight="700">else [cache miss + conexão disponível]</text>
+  <line x1="750" y1="669" x2="1650" y2="669" class="call"/>
+  <text x="1200" y="659" text-anchor="middle" class="message">GET do ativo</text>
+  <line x1="1650" y1="694" x2="750" y2="694" class="reply"/>
+  <text x="1200" y="684" text-anchor="middle" class="message">Resposta remota</text>
+  <line x1="750" y1="719" x2="1050" y2="719" class="call"/>
+  <text x="900" y="709" text-anchor="middle" class="message">Armazena cópia</text>
+  <line x1="750" y1="744" x2="450" y2="744" class="reply"/>
+  <text x="600" y="734" text-anchor="middle" class="message">Entrega à interface</text>
+
+  <line x1="123" y1="756" x2="1677" y2="756" stroke="#CBD9CE" stroke-width="1.5"/>
+  <text x="145" y="781" class="small" font-weight="700">else [cache miss + sem conexão]</text>
+  <line x1="750" y1="802" x2="450" y2="802" class="reply"/>
+  <text x="600" y="792" text-anchor="middle" class="message">Informa indisponibilidade</text>
+
+  <line x1="77" y1="840" x2="1723" y2="840" stroke="#A8BDB0" stroke-width="1.5"/>
+  <rect x="77" y="855" width="1646" height="414" rx="12" fill="#F8FBF8" stroke="#D6E3D8"/>
+  <rect x="77" y="855" width="1646" height="40" rx="12" fill="#EDF5EF"/>
+  <text x="101" y="883" class="section" fill="#286B49">else [dados estruturados]  ·  fichas e conteúdos pedagógicos</text>
+
+  <circle cx="101" cy="922" r="13" fill="#E3EFE5"/>
+  <text x="101" y="929" text-anchor="middle" class="small" font-weight="700">5</text>
+  <line x1="750" y1="922" x2="1350" y2="922" class="call"/>
+  <text x="1050" y="912" text-anchor="middle" class="message">Consulta IndexedDB</text>
+  <line x1="1350" y1="945" x2="750" y2="945" class="reply"/>
+  <text x="1050" y="935" text-anchor="middle" class="message">Encontrados ou ausentes</text>
+
+  <rect x="101" y="962" width="1598" height="292" rx="10" class="fragment"/>
+  <path d="M101 974Q101 962 113 962H342V993H101Z" fill="#F1F6F2" stroke="#A8BDB0"/>
+  <text x="120" y="985" class="small" font-weight="700">alt · resultado da consulta</text>
+
+  <rect x="123" y="1004" width="1554" height="43" rx="8" class="branch"/>
+  <text x="145" y="1033" class="small" font-weight="700">[encontrados]</text>
+  <line x1="750" y1="1029" x2="450" y2="1029" class="reply"/>
+  <text x="600" y="1019" text-anchor="middle" class="message">Devolve dados locais</text>
+
+  <line x1="123" y1="1054" x2="1677" y2="1054" stroke="#CBD9CE" stroke-width="1.5"/>
+  <text x="145" y="1079" class="small" font-weight="700">else [dados ausentes + conexão disponível]</text>
+  <line x1="750" y1="1099" x2="1650" y2="1099" class="call"/>
+  <text x="1200" y="1089" text-anchor="middle" class="message">Consulta Supabase</text>
+  <line x1="1650" y1="1122" x2="750" y2="1122" class="reply"/>
+  <text x="1200" y="1112" text-anchor="middle" class="message">Retorna dados</text>
+  <line x1="750" y1="1145" x2="1350" y2="1145" class="call"/>
+  <text x="1050" y="1135" text-anchor="middle" class="message">Persiste cópia local</text>
+  <line x1="750" y1="1168" x2="450" y2="1168" class="reply"/>
+  <text x="600" y="1158" text-anchor="middle" class="message">Entrega à interface</text>
+
+  <line x1="123" y1="1180" x2="1677" y2="1180" stroke="#CBD9CE" stroke-width="1.5"/>
+  <text x="145" y="1204" class="small" font-weight="700">else [dados ausentes + sem conexão]</text>
+  <line x1="750" y1="1227" x2="450" y2="1227" class="reply"/>
+  <text x="600" y="1217" text-anchor="middle" class="message">Informa indisponibilidade</text>
+
+  <rect x="180" y="1282" width="1440" height="39" rx="10" fill="#EAF3EC"/>
+  <text x="900" y="1309" text-anchor="middle" class="small" font-weight="700">Sem rede e sem cópia local, a interface informa a indisponibilidade; respostas remotas ficam armazenadas para consultas futuras.</text>
+  <line x1="64" y1="1333" x2="1736" y2="1333" stroke="#DFE8E0"/>
+  <text x="64" y="1356" class="small">Figura 3 · Diagrama de sequência do fluxo de requisições e fallback offline do EducaFito</text>
+  <text x="1736" y="1356" text-anchor="end" class="small">Fonte: Elaborado pelo autor.</text>
+</svg>
