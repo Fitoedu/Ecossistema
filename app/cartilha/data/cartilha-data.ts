@@ -486,12 +486,12 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
       before: {
         imageSrc: "/images/cartilha/capa/cultivo-saudavel.jpg",
         label: "Cultivo agrícola saudável",
-        imageCredit: "Foto: Devi Puspita Amartha Yahya / Unsplash",
+        imageCredit: "Foto: MFRURAL",
       },
       after: {
         imageSrc: "/images/cartilha/capa/planta-afetada.jpg",
         label: "Planta afetada",
-        imageCredit: "Foto: cottonbro studio / Pexels",
+        imageCredit: "Foto: Instituto Agro",
       },
       altText:
         "Comparação entre um cultivo agrícola saudável e uma planta afetada por problemas fitossanitários",
@@ -544,7 +544,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
     topCallout: {
       variant: "green",
       title: "Olá, futuro cientista!",
-      text: 'Assim como nós, humanos, podemos ficar gripados ou com febre, as plantas também podem ser atacadas por "vilões" que as deixam fracas, feias e improdutivas. Esses vilões se chamam pragas agrícolas e doenças.',
+      text: 'Assim como nós, humanos, podemos ficar gripados ou com febre, as plantas também podem ser atacadas por "vilões" que as deixam fracas, feias e improdutivas. Esses vilões se chamam pragas agrícolas.',
     },
     callouts: [
       {
@@ -681,7 +681,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
       },
       {
         imageSrc: "/images/cartilha/impactos/mudancas-climaticas.jpg",
-        title: "Mudanças climáticas agravam",
+        title: "Mudanças climáticas",
         desc: "O aquecimento global favorece a proliferação e expansão geográfica de novas pragas agrícolas.",
         imageCredit: "Foto: 1 1 / Unsplash",
       },
@@ -767,7 +767,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         fieldTip:
           "Procure folhas mastigadas e a presença de adultos ou ninfas saltadoras.",
         description:
-          "O gafanhoto é um inseto que voa em enxames gigantes e pode destruir campos inteiros de cultivo em poucas horas. Quando milhões deles voam juntos, chamamos de praga agrícola de gafanhotos — um dos maiores pesadelos dos agricultores. Seu aparato bucal mastigador devasta folhas, caules e frutos de forma extremamente rápida.",
+          "O gafanhoto é um inseto que voa em enxames gigantes e pode destruir campos inteiros de cultivo em poucas horas. Quando milhões deles voam juntos, causa um pesadelo para os agricultores. Seu aparato bucal mastigador devasta folhas, caules e frutos de forma extremamente rápida.",
       },
       {
         id: 2,
@@ -796,7 +796,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         id: 4,
         name: "Broca",
         imageSrc: "/images/cartilha/pragas/broca.jpg",
-        imageCredit: "Foto: Julia Moning / iNaturalist (CC BY)",
+        imageCredit: "Foto: depositphotos.com / marcovarro",
         damageType:
           "Perfura caules, frutos ou raízes, comprometendo os tecidos por dentro.",
         fieldTip:
@@ -913,7 +913,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         credito: "Foto: USDA / APHIS (Domínio Público)",
         imageAlt: "Fruto cítrico com lesões do cancro cítrico",
         concept:
-          "As bactérias são seres muito pequenos que podem entrar por ferimentos e aberturas da planta. O cancro cítrico é um exemplo conhecido em laranjeiras e limoeiros.",
+          "As bactérias são seres muito pequenos que podem entrar por ferimentos e aberturas da planta. O cancro cítrico é um exemplo conhecido de doença que ataca laranjeiras e limoeiros.",
         symptomsText:
           "Aparecem lesões elevadas, ásperas e amarronzadas nas folhas, nos frutos e nos galhos. As folhas podem cair e os frutos ficam com aparência ruim.",
         spreadText:
@@ -952,7 +952,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         concept:
           "Os vírus são agentes minúsculos que usam as células da planta para se multiplicar. O vírus do mosaico é um exemplo comum em várias culturas.",
         symptomsText:
-          "As folhas ficam com desenhos de manchas claras e escuras, como um mosaico. A planta pode crescer menos e produzir frutos menores.",
+          "As folhas ficam com desenhos de manchas claras e escuras, como um mosaico. Pode ocorrer a redução do crescimento da planta e também a produção de frutos menores.",
         spreadText:
           "Pulgões, moscas-brancas, mãos e ferramentas contaminadas podem transmitir o vírus.",
         impactText: "Não há cura para a planta infectada.",
@@ -1182,7 +1182,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
       {
         variant: "green",
         title: "A natureza é sábia!",
-        text: "Quando preservamos a biodiversidade ao redor das roças — matas, rios, bosques — estamos protegendo o lar dos nossos aliados naturais. Uma fazenda sustentável também é uma fazenda saudável!",
+        text: "Quando preservamos a biodiversidade ao redor das roças — matas, rios, bosques — estamos protegendo o lar dos nossos aliados naturais. Uma roça sustentável também é uma roça saudável!",
       },
     ],
     personaText:
@@ -1317,7 +1317,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         desc: "Pesquisa soluções para fortalecer a agricultura amazônica.",
         credit: "Foto: Divulgação / Embrapa",
         details:
-          "Desenvolveu variedades de mandioca resistentes à vassoura-de-bruxa e técnicas de controle biológico para a Amazônia.",
+          "Pesquisa e desenvolve variedades de mandioca resistentes à vassoura-de-bruxa e técnicas de controle biológico para a Amazônia.",
         links: [
           { label: "Site oficial da Embrapa", url: "https://www.embrapa.br" },
         ],
@@ -1426,7 +1426,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
     titleHighlight: "fiscalizam",
     titleSuffix: " e protegem!",
     leadText:
-      "Além dos pesquisadores, existe uma rede de fiscalização que trabalha 24 horas por dia para impedir que pragas agrícolas perigosas entrem no Brasil ou se espalhem entre os estados.",
+      "Além dos pesquisadores, existe uma rede de fiscalização que trabalha 24 horas por dia para impedir que pragas agrícolas entrem no Brasil ou se espalhem entre os estados.",
     items: [
       {
         imageSrc: "/images/cartilha/guardioes/guardiao-mapa.jpg",
@@ -1446,18 +1446,24 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
       },
       {
         imageSrc: "/images/cartilha/guardioes/guardiao-adap.jpg",
-        name: "ADAP – Defesa Agropecuária do Amapá",
+        name: "DIAGRO – Agência de Defesa e Inspeção Agropecuária do Amapá",
         desc: "Fiscaliza a circulação de produtos vegetais no Amapá.",
         details:
-          "Fiscaliza o trânsito de plantas, sementes e frutas no Amapá, impedindo a entrada de pragas de outros estados.",
+          "Fiscaliza o trânsito de plantas, sementes e frutas no Amapá, prevenindo a entrada e a disseminação de pragas agrícolas entre estados.",
         credit: "Foto: Aldward Castillo / Unsplash",
+        links: [
+          {
+            label: "Site oficial da DIAGRO",
+            url: "https://diagro.portal.ap.gov.br/",
+          },
+        ],
       },
       {
         imageSrc: "/images/cartilha/guardioes/guardiao-sementes-mudas.jpg",
         name: "Inspeção de Sementes e Mudas",
         desc: "Inspeciona sementes e mudas antes da venda.",
         details:
-          "Antes de ser vendida, toda semente precisa passar por inspeção oficial para garantir que está livre de doenças.",
+          "Antes de ser vendida, toda semente precisa passar por inspeção oficial para garantir que está livre de pragas.",
         credit: "Foto: Vitor Monthay / Unsplash",
       },
       {
@@ -1554,14 +1560,14 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         text: "Ela se espalha pelas roças de mandioca, açaí e frutas",
         studentImpact:
           "Quando a roça é atingida, os alimentos que fazem parte da sua rotina podem ficar mais difíceis de produzir.",
-        credit: "Foto: Unsplash / Acervo Educativo",
+        credit: "Foto: Agranus",
       },
       {
         imageSrc: "/images/cartilha/consequencias/impacto-agricultor.jpg",
         text: "A produção cai drasticamente e os agricultores perdem renda",
         studentImpact:
           "Menos colheita significa mais preocupação para as famílias produtoras e menos produtos disponíveis.",
-        credit: "Foto: Unsplash / Acervo Educativo",
+        credit: "Foto: Seapa",
       },
       {
         imageSrc: "/images/cartilha/consequencias/impacto-mercado.jpg",
@@ -1657,7 +1663,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
         name: "Fungo da Ferrugem",
         isHero: false,
         revealText:
-          "A ferrugem é um fungo que deixa manchas alaranjadas nas folhas e pode destruir roças inteiras de soja e trigo!",
+          "A ferrugem é um fungo que deixa manchas alaranjadas nas folhas e pode destruir roças de mandioca e feijão!",
       },
     ],
     callouts: [
@@ -1728,7 +1734,7 @@ export const CARTILHA_PAGES: CartilhaPageData[] = [
     callout: {
       variant: "green",
       title: "Continue sua jornada de aprendizagem!",
-      text: "Explore os outros módulos do EducaFito, converse com agricultores da sua região, visite a Embrapa Amapá e descubra como a ciência está trabalhando para proteger nossos cultivos agrícolas e nossa biodiversidade amazônica.",
+      text: "Explore os outros módulos do EducaFito, converse com agricultores da sua região, visite as instituições de ensino/pesquisa e descubra como a ciência está trabalhando para proteger nossos cultivos agrícolas e nossa biodiversidade amazônica.",
     },
     footerText:
       "EducaFito — Aprendendo com a natureza, crescendo com o conhecimento.",

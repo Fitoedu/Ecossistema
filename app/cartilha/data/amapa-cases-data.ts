@@ -32,6 +32,9 @@ export interface SymptomItem {
   imageSrc?: string;
   credit?: string;
   imageAlt?: string;
+  imageAspectRatio?: number;
+  imageObjectPosition?: string;
+  imageMaxHeight?: number;
 }
 
 export interface CombatAction {
@@ -192,7 +195,7 @@ export const AMAPA_CASES: AmapaCaseData[] = [
     threatLevel: "alerta-critico",
 
     imageSrc: "/images/cartilha/casos-reais/vassoura-cupuacu.jpg",
-    credit: "Foto: Scott Bauer / ARS-USDA",
+    credit: "Foto: Weldon Luciano",
     cardImageAlt:
       "Ramos de cupuaçuzeiro deformados em formato de vassoura pelo fungo Moniliophthora perniciosa",
 
@@ -234,6 +237,10 @@ export const AMAPA_CASES: AmapaCaseData[] = [
         title: "Estruturas Fúngicas Visíveis",
         description:
           "Em condições de alta umidade, o basidiocarpo do fungo pode surgir nos ramos secos infectados e liberar basidiósporos, que iniciam novas infecções.",
+        imageSrc: "/images/cartilha/casos-reais/vassoura-cupuacu1.jpg",
+        credit: "Foto: Scott Bauer / ARS-USDA",
+        imageAlt:
+          "Estruturas fúngicas visíveis da vassoura-de-bruxa do cupuaçuzeiro",
       },
       {
         iconName: "Leaf",
@@ -334,20 +341,29 @@ export const AMAPA_CASES: AmapaCaseData[] = [
         iconName: "Microscope",
         title: "Transmissão por Cigarrinhas",
         description:
-          "O fitoplasma pode ser transmitido por cigarrinhas vetoras que se alimentam do floema de palmeiras doentes e depois de plantas saudáveis.",
+          "O fitoplasma pode ser transmitido por cigarrinhas vetoras, como Haplaxius crudus, que se alimentam do floema de palmeiras doentes e depois de plantas saudáveis.",
+        imageSrc: "/images/cartilha/casos-reais/haplaxius-crudus.jpg",
+        credit: "Foto: Haplaxius crudus (MYNDCR) / EPPO",
+        imageAlt: "Cigarrinha Haplaxius crudus, vetor associado ao amarelamento letal das palmeiras",
       },
       {
         iconName: "Leaf",
         title: "Morte em Poucos Meses",
         description:
           "Após os primeiros sintomas, a palmeira pode morrer em poucos meses. Não existe tratamento curativo; o controle depende da prevenção, da confirmação laboratorial e das medidas oficiais.",
+        imageSrc: "/images/cartilha/casos-reais/amarelecimento-letal-fig22.png",
+        credit: "Foto: Michel Dollet",
+        imageAlt: "Figura 22: palmeiras com sintomas de amarelamento letal",
+        imageAspectRatio: 598 / 480,
+        imageObjectPosition: "center center",
+        imageMaxHeight: 440,
       },
     ],
 
     /* Aba 3 */
     combatActions: [
       {
-        actor: "Embrapa Amapá / INPA",
+        actor: "Embrapa / UNIFAP",
         role: "orgao",
         actions: [
           "Pesquisa de palmeiras com resistência ao fitoplasma.",
@@ -372,7 +388,7 @@ export const AMAPA_CASES: AmapaCaseData[] = [
           "Comunicar imediatamente a suspeita ao órgão de defesa agropecuária e seguir a orientação técnica.",
           "Controlar as cigarrinhas vetoras com inseticidas registrados ou controle biológico.",
           "Não utilizar mudas de procedência desconhecida no plantio.",
-          "Monitorar regularmente as palmeiras e comunicar ao DIAGRO qualquer sinal suspeito.",
+          "Monitorar regularmente as palmeiras e comunicar a DIAGRO qualquer sinal suspeito.",
         ],
       },
       {
@@ -407,7 +423,7 @@ export const AMAPA_CASES: AmapaCaseData[] = [
     invasorDescription:
       'A Vassoura-de-bruxa da Mandioca, também chamada de morte descendente, é causada pelo fungo Rhizoctonia theobromae (Ceratobasidium theobromae). O agente causal provoca brotações anormais, deformação dos ramos e perda de vigor, comprometendo o desenvolvimento da mandioca.',
     invasorImageSrc: "/images/cartilha/casos-reais/mandioca-invasor.jpg",
-    invasorCredit: "Foto: Antônio Carlos Pereira / Embrapa Amapá",
+    invasorCredit: "Foto: Embrapa Amapá",
     invasorImageAlt:
       "Ramos de mandioca com sintomas de vassoura-de-bruxa",
     invasorRegionText:

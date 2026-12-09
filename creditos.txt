@@ -56,7 +56,8 @@ casos-reais/mosca-carambola.jpg -> Foto: Ken Walker / Museum Victoria
 casos-reais/mosca-carambola-campo.jpg -> Foto: Lenny Worthington / Wikimedia Commons [VERIFICAR LICENÇA]
 casos-reais/sintoma-picada.jpg -> Foto: Cristiane Ramos de Jesus / Embrapa Amapá
 casos-reais/sintoma-larvas.jpg -> Foto: Cristiane Ramos de Jesus / Embrapa Amapá
-casos-reais/vassoura-cupuacu.jpg -> Foto: Scott Bauer / ARS-USDA
+casos-reais/vassoura-cupuacu.jpg -> Foto: Weldon Luciano
+casos-reais/vassoura-cupuacu1.jpg -> Foto: Scott Bauer / ARS-USDA — Página 16, Diagnóstico & Sintomas, bloco "Estruturas Fúngicas Visíveis"
 casos-reais/cupuacu-invasor.jpg -> Foto: Ronaldo Rosa / Embrapa Amapá Oriental
 casos-reais/sintoma-cupuacu-ramos.jpg -> Foto: Ronaldo Rosa / Embrapa Amapá Oriental
 casos-reais/sintoma-cupuacu-frutos.jpg -> Foto: Brantlee Spakes Richter / University of Florida / Bugwood.org
@@ -64,7 +65,7 @@ casos-reais/amarelamento-palmeiras.jpg -> Foto: USDA Forest Service
 casos-reais/palmeiras-invasor.jpg -> Foto: USDA Forest Service / Bugwood.org
 casos-reais/sintoma-palmeiras-folhas.jpg -> Foto: USDA Forest Service / Bugwood.org
 casos-reais/vassoura-mandioca.jpg -> Foto: Antônio Carlos Pereira de Góes / Embrapa Amapá
-casos-reais/mandioca-invasor.jpg -> Foto: Antônio Carlos Pereira / Embrapa Amapá
+casos-reais/mandioca-invasor.jpg -> Foto: Embrapa Amapá
 casos-reais/sintoma-mandioca-necrose.jpg -> Foto: Adilson Lima / Embrapa Amapá
 dona-fito.webp -> Figura / mascote EducaFito [VERIFICAR FONTE / AUTORIA - arquivo interno do projeto]
 fundo-floresta.jpg -> Foto: acervo EducaFito [VERIFICAR FONTE / URL - fundo ilustrativo do projeto]

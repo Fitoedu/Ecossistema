@@ -32,7 +32,7 @@ const CASES: InvestigationCase[] = [
     id: 1,
     title: "Caso 1: Carga de Carambolas",
     description:
-      "PQP — a Mosca-da-Carambola está presente em áreas restritas do Amapá. A carga chega sem a documentação fitossanitária necessária para a conferência.",
+      "PQP — a Mosca-da-Carambola está presente em áreas restritas do Amapá, Amazonas, Pará e Roraima. A carga chega sem a documentação fitossanitária necessária para a conferência.",
     imageSrc: "/images/cartilha/quarentenarias/mosca-carambola.jpg",
     imageCredit: "Foto: Ken Walker / Museum Victoria / Wikimedia Commons (CC BY 3.0)",
     mobileImageCredit: "Foto: Ken Walker / Museum Victoria (CC BY 3.0)",
@@ -50,16 +50,16 @@ const CASES: InvestigationCase[] = [
     id: 2,
     title: "Caso 2: Mudas de Laranja",
     description:
-      "PQA — mudas cítricas chegam sem certificação. A origem externa e a ausência do selo de inspeção exigem uma análise cuidadosa na alfândega.",
+      "PQA — mudas cítricas sem certificação podem transportar o greening (huanglongbing/HLB), uma ameaça fitossanitária. A origem externa e a ausência do selo de inspeção exigem uma análise cuidadosa na alfândega.",
     imageSrc: "/images/cartilha/quarentenarias/mudas-laranja.jpg",
-    imageCredit: "Foto: USDA / David Bartels / Wikimedia Commons (Domínio Público)",
+    imageCredit: "Foto: Isabella Moretti",
     correctAction: "block",
     alertLabel: "Mudas de laranja",
     status: "PQA · Ameaça externa",
     threat:
       "",
     blockFeedback:
-      "Muito bem! Decisão correta: a entrada deve ser bloqueada para inspeção. Mudas sem comprovação podem espalhar o HLB e destruir pomares inteiros de laranja.",
+      "Muito bem! Decisão correta: a entrada deve ser bloqueada para inspeção. Mudas sem comprovação podem espalhar a doença Huanglongbing (HLB) e destruir pomares inteiros de laranja.",
     allowFeedback:
       "Atenção! Sem o selo de inspeção, essa doença destruiria as laranjeiras. A entrada deve ser bloqueada.",
   },
@@ -67,12 +67,12 @@ const CASES: InvestigationCase[] = [
     id: 3,
     title: "Caso 3: Maçãs Certificadas",
     description:
-      "PQA — a carga vem de área oficialmente livre e tem documentação e selo de inspeção para conferência na barreira fitossanitária.",
+      "A carga vinda de área oficialmente livre e com documentação e selo de inspeção para conferência na barreira fitossanitária",
     imageSrc: "/images/cartilha/quarentenarias/macas-certificadas.jpg",
     imageCredit: "Foto: AS Photography / Wikimedia Commons (CC BY 4.0)",
     correctAction: "allow",
     alertLabel: "Maçãs certificadas",
-    status: "PQA · Origem certificada e área livre",
+    status: "Origem certificada e área livre",
     threat:
       "",
     blockFeedback:
@@ -174,7 +174,7 @@ export default function BorderInvestigationCases({
               </Text>
               <Text fontSize="0.82rem" color="gray.900" lineHeight="1.65">
                 O termo vem de “quarentena”, período de isolamento para
-                evitar a propagação de doenças. Na agricultura, a quarentena fitossanitária
+                evitar a propagação das pragas. Na agricultura, a quarentena fitossanitária
                 protege as plantas.
               </Text>
             </Box>

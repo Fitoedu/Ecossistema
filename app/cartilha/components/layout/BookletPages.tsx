@@ -245,7 +245,7 @@ const FITOSSANIDADE_CARDS = [
     title: "Phyton",
     subtitle: "Origem da Palavra",
     explanation:
-      "Termo grego para PLANTA. Estuda a saúde e proteção do reino vegetal.",
+      "Esse termo carrega uma ideia que vai além de planta: representa o crescimento, o desenvolvimento e a vida vegetal.",
     bg: "green.50",
     border: "green.200",
     accent: "green.700",
@@ -254,7 +254,7 @@ const FITOSSANIDADE_CARDS = [
     title: "Sanitas",
     subtitle: "Significado de Saúde",
     explanation:
-      "Termo latino para SAÚDE. Previne a entrada de fungos, vírus e insetos.",
+      "Significa sadio, saudável ou em boas condições.",
     bg: "yellow.50",
     border: "yellow.300",
     accent: "yellow.700",
@@ -263,7 +263,7 @@ const FITOSSANIDADE_CARDS = [
     title: "Segurança Alimentar",
     subtitle: "Alimento para todos",
     explanation:
-      "Garante alimentos saudáveis e sem contaminação para a população.",
+      "Garante alimentos saudáveis para a população.",
     bg: "orange.50",
     border: "orange.300",
     accent: "orange.700",
@@ -858,10 +858,10 @@ function PersonaGreeting() {
               letterSpacing="0.01em"
               fontStyle="normal"
             >
-              Olá, futuro cientista! As plantas também precisam de cuidados
-              contra doenças, insetos e invasores. Vamos descobrir juntos como
-              cuidar das nossas roças!
-            </Text>
+              Olá, futuro cientista! As plantas também precisam de cuidados contra
+              pragas agrícolas, como insetos, microrganismos que causam doenças em vegetais,
+              ácaros e plantas invasoras. Vamos descobrir juntos como cuidar das nossas roças!
+              </Text>
           </Box>
         </Box>
       </Box>
@@ -911,6 +911,8 @@ export function PageCover({ data }: { data: PageCoverData }) {
         <BeforeAfterSlider
           beforeImage={data.imageComparison.before.imageSrc}
           afterImage={data.imageComparison.after.imageSrc}
+          beforeObjectPosition="100% center"
+          afterObjectPosition="0% center"
           beforeLabel={data.imageComparison.before.label}
           beforeLabelMobile="Cultivo saudável"
           afterLabel={data.imageComparison.after.label}
@@ -918,11 +920,12 @@ export function PageCover({ data }: { data: PageCoverData }) {
         />
         <Text
           mt={2}
-          fontSize="0.65rem"
-          color="gray.600"
+          fontSize="xs"
+          color="gray.500"
+          fontWeight="normal"
           textAlign="center"
         >
-          {data.imageComparison.before.imageCredit} ·{' '}
+          {data.imageComparison.before.imageCredit} ·{" "}
           {data.imageComparison.after.imageCredit}
         </Text>
       </Box>
@@ -2973,8 +2976,17 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
           return (
             <Box
               key={guardian.name}
-              as="button"
               onClick={() => setExpandedIndex(isExpanded ? null : index)}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isExpanded}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setExpandedIndex(isExpanded ? null : index);
+                }
+              }}
               w="100%"
               textAlign="left"
               cursor="pointer"
@@ -3190,6 +3202,42 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                         >
                           {guardian.impact ?? GUARDIAN_IMPACTS[index]}
                         </Text>
+                        {guardian.links && guardian.links.length > 0 && (
+                          <Flex
+                            wrap="wrap"
+                            gap={2}
+                            mt={4}
+                            justify="flex-start"
+                            w="full"
+                            ml={0}
+                          >
+                            {guardian.links.map((link) => (
+                              <Link
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(event) => event.stopPropagation()}
+                                display="inline-flex"
+                                alignItems="center"
+                                gap={1.5}
+                                px={3}
+                                py={1.5}
+                                borderRadius="lg"
+                                bg="green.50"
+                                color="green.700"
+                                border="1px solid"
+                                borderColor="green.200"
+                                fontSize="xs"
+                                fontWeight="semibold"
+                                _hover={{ bg: "green.100", borderColor: "green.300" }}
+                              >
+                                <ExternalLink size={13} aria-hidden="true" />
+                                {link.label}
+                              </Link>
+                            ))}
+                          </Flex>
+                        )}
                       </Box>
                     </motion.div>
                   )}
