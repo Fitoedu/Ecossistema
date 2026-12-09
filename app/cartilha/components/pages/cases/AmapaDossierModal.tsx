@@ -33,7 +33,6 @@ import {
   MapPin,
   CheckCircle2,
   Image as ImageIcon,
-  Info,
   FileText,
 } from 'lucide-react'
 import type { AmapaCaseData, SymptomItem, CombatAction } from '../../../data/amapa-cases-data'
@@ -172,40 +171,61 @@ function DossierImage({ src, alt, light = false }: { src: string; alt: string; l
 }
 
 /** Imagem de detalhe do sintoma */
-function SymptomDetailImage({ src, alt, credit }: { src: string; alt: string; credit?: string }) {
+function SymptomDetailImage({
+  src,
+  alt,
+  credit,
+  aspectRatio,
+  objectPosition,
+  maxHeight,
+}: {
+  src: string
+  alt: string
+  credit?: string
+  aspectRatio?: number
+  objectPosition?: string
+  maxHeight?: number
+}) {
   const [hasError, setHasError] = useState(false)
   if (hasError || !src) return null
+  const maxWidth = aspectRatio && maxHeight
+    ? `${aspectRatio * maxHeight}px`
+    : 'full'
 
   return (
-    <Box
-      position="relative"
-      w="full"
-      h="130px"
-      mt={2.5}
-      borderRadius="10px"
-      overflow="hidden"
-      bg="gray.100"
-      border="1px solid"
-      borderColor="gray.200"
-    >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(max-width: 640px) 100vw, 340px"
-        style={{ objectFit: 'cover' }}
-        onError={() => setHasError(true)}
-      />
+    <Box mt={2.5}>
+      <Box
+        position="relative"
+        w="full"
+        maxW={maxWidth}
+        maxH={maxHeight ? `${maxHeight}px` : undefined}
+        mx="auto"
+        h={aspectRatio ? "auto" : "130px"}
+        aspectRatio={aspectRatio}
+        borderRadius="10px"
+        overflow="hidden"
+        bg="gray.100"
+        border="1px solid"
+        borderColor="gray.200"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 640px) 100vw, 340px"
+          style={{
+            objectFit: aspectRatio ? 'contain' : 'cover',
+            objectPosition: objectPosition ?? 'center',
+          }}
+          onError={() => setHasError(true)}
+        />
+      </Box>
       {credit && (
         <Text
-          position="absolute"
-          left={2}
-          right={2}
-          bottom={1}
-          color="white"
-          fontSize="0.58rem"
+          mt={1}
+          color="gray.500"
+          fontSize="0.62rem"
           lineHeight="1.2"
-          textShadow="0 1px 3px rgba(0,0,0,0.8)"
         >
           {credit}
         </Text>
@@ -215,6 +235,18 @@ function SymptomDetailImage({ src, alt, credit }: { src: string; alt: string; cr
 }
 
 /* ─── Aba 1: O Invasor ─────────────────────────────────────────────────────── */
+
+function renderScientificNames(text: string): React.ReactNode {
+  return text
+    .split(/(Haplaxius crudus|Candidatus Phytoplasma palmae)/g)
+    .map((part, index) =>
+      part === 'Haplaxius crudus' || part === 'Candidatus Phytoplasma palmae' ? (
+        <em key={`${part}-${index}`}>{part}</em>
+      ) : (
+        part
+      ),
+    )
+}
 
 function TabInvasor({ item, mc }: { item: AmapaCaseData; mc: ReturnType<typeof getModalColors> }) {
   return (
@@ -256,7 +288,7 @@ function TabInvasor({ item, mc }: { item: AmapaCaseData; mc: ReturnType<typeof g
           fontWeight="500"
           lineHeight="1.6"
         >
-          {item.invasorDescription}
+          {renderScientificNames(item.invasorDescription)}
         </Text>
       </Box>
 
@@ -350,7 +382,7 @@ function TabDiagnostico({ item, mc }: { item: AmapaCaseData; mc: ReturnType<type
                     {symptom.title}
                   </Text>
                   <Text fontSize="0.78rem" color="gray.900" fontWeight="500" lineHeight="1.6">
-                    {symptom.description}
+                    {renderScientificNames(symptom.description)}
                   </Text>
                 </Box>
               </HStack>
@@ -359,6 +391,9 @@ function TabDiagnostico({ item, mc }: { item: AmapaCaseData; mc: ReturnType<type
                   src={symptom.imageSrc}
                   alt={symptom.imageAlt ?? ''}
                   credit={symptom.credit}
+                  aspectRatio={symptom.imageAspectRatio}
+                  objectPosition={symptom.imageObjectPosition}
+                  maxHeight={symptom.imageMaxHeight}
                 />
               )}
             </Box>
@@ -366,23 +401,6 @@ function TabDiagnostico({ item, mc }: { item: AmapaCaseData; mc: ReturnType<type
         )
       })}
 
-      {/* Nota sobre imagens oficiais */}
-      <Box
-        p={3}
-        borderRadius="10px"
-        bg="amber.50"
-        border="1px dashed"
-        borderColor="amber.200"
-        display="flex"
-        alignItems="flex-start"
-        gap={2}
-      >
-        <Info size={14} color="#B45309" aria-hidden="true" />
-        <Text fontSize="0.68rem" color="amber.800" lineHeight="1.55">
-          Fotos de detalhe dos sintomas serão adicionadas quando as imagens
-          oficiais estiverem disponíveis.
-        </Text>
-      </Box>
     </VStack>
   )
 }

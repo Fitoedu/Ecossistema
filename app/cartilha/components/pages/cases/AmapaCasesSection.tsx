@@ -98,8 +98,8 @@ function SectionHeader() {
           color="gray.600"
           lineHeight="1.7"
         >
-          Pragas agrícolas e doenças reais que ameaçam a agricultura familiar e as
-          exportações do estado. Clique em cada dossiê para investigar.
+          Pragas agrícolas que ameaçam a agricultura familiar e as
+          exportações. Clique em cada dossiê para investigar.
         </Text>
 
         {/* Linha decorativa verde */}

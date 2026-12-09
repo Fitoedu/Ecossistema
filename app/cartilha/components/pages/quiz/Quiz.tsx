@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useEffect, useRef } from 'react'
+import { useState, useCallback, useEffect, useRef, type ReactNode } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
 import { Box, Text, VStack, HStack } from '@chakra-ui/react'
 import {
@@ -31,7 +31,7 @@ interface Question {
   text: string
   options: Option[]
   correctId: string
-  explanation: string
+  explanation: ReactNode
   icon: LucideIcon
 }
 
@@ -44,12 +44,12 @@ const QUESTIONS: Question[] = [
     text: 'O que é Fitossanidade?',
     options: [
       { id: 'a', text: 'A ciência que estuda apenas os remédios naturais.' },
-      { id: 'b', text: 'A área responsável pela saúde e proteção das plantas contra pragas agrícolas e doenças.' },
+      { id: 'b', text: 'A área responsável pela saúde e proteção das plantas contra pragas agrícolas.' },
       { id: 'c', text: 'Um tipo de cultivo orgânico sem uso de qualquer produto.' },
       { id: 'd', text: 'O processo de irrigação dos campos agrícolas.' },
     ],
-    correctId: 'c',
-    explanation: 'Fitossanidade zela pela saúde das plantas, prevenindo e controlando pragas agrícolas, doenças e plantas invasoras para garantir colheitas saudáveis.',
+    correctId: 'b',
+    explanation: 'Fitossanidade zela pela saúde das plantas, prevenindo e controlando pragas agrícolas, para garantir colheitas saudáveis.',
   },
   {
     id: 2,
@@ -75,7 +75,11 @@ const QUESTIONS: Question[] = [
       { id: 'd', text: 'A podridão-seca da soja no Cerrado.' },
     ],
     correctId: 'b',
-    explanation: 'A vassoura-de-bruxa (fungo Moniliophthora perniciosa) é uma praga agrícola relevante que afeta a mandioca na Região Norte, podendo reduzir até 90% da produção.',
+    explanation: (
+      <>
+        A vassoura-de-bruxa — causada pelo fungo <i>Rhizoctonia theobromae</i> (sin. <i>Ceratobasidium theobromae</i>) — é uma praga agrícola relevante que afeta a mandioca na Região Norte, podendo reduzir até 90% da produção.
+      </>
+    ),
   },
   {
     id: 4,
@@ -84,7 +88,7 @@ const QUESTIONS: Question[] = [
     options: [
       { id: 'a', text: 'IBAMA' },
       { id: 'b', text: 'ANVISA' },
-      { id: 'c', text: 'MAPA — Ministério da Agricultura, Pecuária e Abastecimento' },
+      { id: 'c', text: 'MAPA — Ministério da Agricultura e Pecuária' },
       { id: 'd', text: 'INPE' },
     ],
     correctId: 'c',
@@ -101,7 +105,7 @@ const QUESTIONS: Question[] = [
       { id: 'd', text: 'Monitorar regularmente a roça.' },
     ],
     correctId: 'c',
-    explanation: 'Transportar plantas sem verificar a origem facilita a disseminação de pragas agrícolas e doenças entre regiões — o risco mais simples de evitar.',
+    explanation: 'Transportar plantas sem verificar a origem facilita a disseminação de pragas agrícolas entre regiões — o risco mais simples de evitar.',
   },
 ]
 
@@ -290,10 +294,9 @@ function ResultScreen({
 }) {
   const tier = getResultTier(score, total)
   const TierIcon = tier.icon
-  const resultTopRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    resultTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
   return (
@@ -303,9 +306,7 @@ function ResultScreen({
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
     >
       <VStack
-        ref={resultTopRef}
-        scrollMarginTop={{ base: '80px', md: '24px' }}
-        gap={5}
+        gap={8}
         pb={6}
       >
         {/* Card de resultado */}
@@ -313,7 +314,6 @@ function ResultScreen({
           w="full"
           borderRadius="24px"
           overflow="hidden"
-          boxShadow="0 16px 48px rgba(0,0,0,0.18)"
         >
           {/* Banner de tier */}
           <Box
@@ -503,7 +503,7 @@ export default function QuizGamificado({
   const [revealed,  setRevealed]  = useState(false)
   const [answers,   setAnswers]   = useState<(string | null)[]>(Array(QUESTIONS.length).fill(null))
   const [finished,  setFinished]  = useState(false)
-  const quizTopRef = useRef<HTMLDivElement>(null)
+  const questionCardRef = useRef<HTMLDivElement>(null)
   const previousQuestionRef = useRef(currentQ)
 
   const question = QUESTIONS[currentQ]
@@ -518,7 +518,12 @@ export default function QuizGamificado({
   useEffect(() => {
     if (previousQuestionRef.current === currentQ) return
     previousQuestionRef.current = currentQ
-    quizTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+    const scrollFrame = window.requestAnimationFrame(() => {
+      questionCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+
+    return () => window.cancelAnimationFrame(scrollFrame)
   }, [currentQ])
 
   const handleSelect = useCallback((optId: string) => {
@@ -568,10 +573,7 @@ export default function QuizGamificado({
   }
 
   return (
-    <Box
-      ref={quizTopRef}
-      scrollMarginTop={{ base: '80px', md: '24px' }}
-    >
+    <Box>
       {/* Cabeçalho do Quiz */}
       <VStack textAlign="center" gap={2} mb={{ base: 5, sm: 7 }}>
         <Box
@@ -612,131 +614,136 @@ export default function QuizGamificado({
       </Box>
 
       {/* Card da pergunta */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentQ}
-          initial={{ opacity: 0, x: 40, scale: 0.98 }}
-          animate={{ opacity: 1, x: 0,  scale: 1 }}
-          exit={{ opacity: 0, x: -40, scale: 0.98 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-        >
-          <Box
-            bg="white"
-            borderRadius="22px"
-            boxShadow="0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05)"
-            border="1.5px solid rgba(46,125,50,0.1)"
-            overflow="hidden"
-            mb={4}
+      <Box
+        ref={questionCardRef}
+        scrollMarginTop={{ base: '88px', md: '32px' }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentQ}
+            initial={{ opacity: 0, x: 40, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0,  scale: 1 }}
+            exit={{ opacity: 0, x: -40, scale: 0.98 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
           >
-            {/* Cabeçalho verde da pergunta */}
             <Box
-              bg="linear-gradient(135deg, #2E7D32, #43A047)"
-              px={{ base: 4, sm: 5 }}
-              py={4}
-              display="flex"
-              alignItems="center"
-              gap={3}
-              position="relative"
+              bg="white"
+              borderRadius="22px"
+              boxShadow="0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05)"
+              border="1.5px solid rgba(46,125,50,0.1)"
               overflow="hidden"
+              mb={4}
             >
-              <Box position="absolute" w="80px" h="80px" borderRadius="50%"
-                bg="rgba(255,255,255,0.08)" bottom="-30px" right="-20px" aria-hidden="true" />
+              {/* Cabeçalho verde da pergunta */}
               <Box
-                w={{ base: '34px', sm: '38px' }}
-                h={{ base: '34px', sm: '38px' }}
-                bg="rgba(255,255,255,0.15)"
-                borderRadius="12px"
+                bg="linear-gradient(135deg, #2E7D32, #43A047)"
+                px={{ base: 4, sm: 5 }}
+                py={4}
                 display="flex"
                 alignItems="center"
-                justifyContent="center"
-                flexShrink={0}
-                aria-hidden="true"
+                gap={3}
+                position="relative"
+                overflow="hidden"
               >
-                <QuestionIcon size={20} color="white" strokeWidth={2} />
-              </Box>
-              <Box>
-                <Text fontSize="0.6rem" fontWeight="700" textTransform="uppercase"
-                  letterSpacing="0.1em" color="rgba(255,255,255,0.7)" mb="2px">
-                  Pergunta {currentQ + 1}
-                </Text>
-                <Text
-                  fontSize={{ base: '0.88rem', sm: '0.95rem' }}
-                  fontWeight="700"
-                  color="white"
-                  lineHeight="1.35"
+                <Box position="absolute" w="80px" h="80px" borderRadius="50%"
+                  bg="rgba(255,255,255,0.08)" bottom="-30px" right="-20px" aria-hidden="true" />
+                <Box
+                  w={{ base: '34px', sm: '38px' }}
+                  h={{ base: '34px', sm: '38px' }}
+                  bg="rgba(255,255,255,0.15)"
+                  borderRadius="12px"
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                  flexShrink={0}
+                  aria-hidden="true"
                 >
-                  {question.text}
-                </Text>
-              </Box>
-            </Box>
-
-            {/* Opções de resposta */}
-            <VStack gap="10px" p={{ base: 4, sm: 5 }} align="stretch">
-              {question.options.map((opt) => {
-                let status: AnswerStatus = 'idle'
-                if (revealed) {
-                  if (opt.id === question.correctId)     status = 'correct'
-                  else if (opt.id === selected)          status = 'wrong'
-                  else                                   status = 'dim'
-                } else {
-                  if (opt.id === selected)               status = 'selected'
-                }
-
-                return (
-                  <AnswerCard
-                    key={opt.id}
-                    opt={opt}
-                    status={status}
-                    isRevealed={revealed}
-                    onSelect={() => handleSelect(opt.id)}
-                  />
-                )
-              })}
-            </VStack>
-
-            {/* Painel de explicação */}
-            <AnimatePresence>
-              {revealed && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                  style={{ overflow: 'hidden' }}
-                >
-                  <Box
-                    mx={{ base: 4, sm: 5 }}
-                    mb={{ base: 4, sm: 5 }}
-                    bg={selected === question.correctId ? '#E8F5E9' : '#FFF3E0'}
-                    border={`1.5px solid ${selected === question.correctId ? '#A5D6A7' : '#FFCC80'}`}
-                    borderRadius="16px"
-                    p={{ base: '12px 16px', sm: '16px 20px' }}
-                    display="flex"
-                    alignItems="flex-start"
-                    gap={3}
+                  <QuestionIcon size={20} color="white" strokeWidth={2} />
+                </Box>
+                <Box>
+                  <Text fontSize="0.6rem" fontWeight="700" textTransform="uppercase"
+                    letterSpacing="0.1em" color="rgba(255,255,255,0.7)" mb="2px">
+                    Pergunta {currentQ + 1}
+                  </Text>
+                  <Text
+                    fontSize={{ base: '0.88rem', sm: '0.95rem' }}
+                    fontWeight="700"
+                    color="white"
+                    lineHeight="1.35"
                   >
-                    <Lightbulb
-                      size={20}
-                      color="#F57F17"
-                      strokeWidth={2}
-                      style={{ flexShrink: 0, marginTop: 2 }}
+                    {question.text}
+                  </Text>
+                </Box>
+              </Box>
+
+              {/* Opções de resposta */}
+              <VStack gap="10px" p={{ base: 4, sm: 5 }} align="stretch">
+                {question.options.map((opt) => {
+                  let status: AnswerStatus = 'idle'
+                  if (revealed) {
+                    if (opt.id === question.correctId)     status = 'correct'
+                    else if (opt.id === selected)          status = 'wrong'
+                    else                                   status = 'dim'
+                  } else {
+                    if (opt.id === selected)               status = 'selected'
+                  }
+
+                  return (
+                    <AnswerCard
+                      key={opt.id}
+                      opt={opt}
+                      status={status}
+                      isRevealed={revealed}
+                      onSelect={() => handleSelect(opt.id)}
                     />
-                    <Box>
-                      <Text fontSize="0.75rem" fontWeight="700" color="#E65100" mb="4px"
-                        textTransform="uppercase" letterSpacing="0.06em">
-                        Explicação
-                      </Text>
-                      <Text fontSize={{ base: '0.82rem', sm: '0.85rem' }} color="#212121" lineHeight="1.65">
-                        {question.explanation}
-                      </Text>
+                  )
+                })}
+              </VStack>
+
+              {/* Painel de explicação */}
+              <AnimatePresence>
+                {revealed && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <Box
+                      mx={{ base: 4, sm: 5 }}
+                      mb={{ base: 4, sm: 5 }}
+                      bg={selected === question.correctId ? '#E8F5E9' : '#FFF3E0'}
+                      border={`1.5px solid ${selected === question.correctId ? '#A5D6A7' : '#FFCC80'}`}
+                      borderRadius="16px"
+                      p={{ base: '12px 16px', sm: '16px 20px' }}
+                      display="flex"
+                      alignItems="flex-start"
+                      gap={3}
+                    >
+                      <Lightbulb
+                        size={20}
+                        color="#F57F17"
+                        strokeWidth={2}
+                        style={{ flexShrink: 0, marginTop: 2 }}
+                      />
+                      <Box>
+                        <Text fontSize="0.75rem" fontWeight="700" color="#E65100" mb="4px"
+                          textTransform="uppercase" letterSpacing="0.06em">
+                          Explicação
+                        </Text>
+                        <Text fontSize={{ base: '0.82rem', sm: '0.85rem' }} color="#212121" lineHeight="1.65">
+                          {question.explanation}
+                        </Text>
+                      </Box>
                     </Box>
-                  </Box>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </Box>
-        </motion.div>
-      </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </Box>
+          </motion.div>
+        </AnimatePresence>
+      </Box>
 
       {/* Botões de ação */}
       <AnimatePresence mode="wait">

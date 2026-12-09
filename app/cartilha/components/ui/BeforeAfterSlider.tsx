@@ -24,6 +24,8 @@ import { motion } from 'framer-motion'
 export interface BeforeAfterSliderProps {
   beforeImage: string
   afterImage: string
+  beforeObjectPosition?: string
+  afterObjectPosition?: string
   beforeLabel?: string
   beforeLabelMobile?: string
   afterLabel?: string
@@ -206,6 +208,8 @@ function DividerHandle({ isDragging }: { isDragging: boolean }) {
 export default function BeforeAfterSlider({
   beforeImage,
   afterImage,
+  beforeObjectPosition = 'center',
+  afterObjectPosition = 'center',
   beforeLabel = 'Antes',
   beforeLabelMobile,
   afterLabel = 'Depois',
@@ -330,7 +334,11 @@ export default function BeforeAfterSlider({
             alt={`Depois — ${altText}`}
             fill
             sizes="(max-width: 768px) 100vw, 800px"
-            style={{ objectFit: 'cover', pointerEvents: 'none' }}
+            style={{
+              objectFit: 'cover',
+              objectPosition: afterObjectPosition,
+              pointerEvents: 'none',
+            }}
             draggable={false}
             priority
           />
@@ -349,7 +357,11 @@ export default function BeforeAfterSlider({
             alt={`Antes — ${altText}`}
             fill
             sizes="(max-width: 768px) 100vw, 800px"
-            style={{ objectFit: 'cover', pointerEvents: 'none' }}
+            style={{
+              objectFit: 'cover',
+              objectPosition: beforeObjectPosition,
+              pointerEvents: 'none',
+            }}
             draggable={false}
             priority
           />
