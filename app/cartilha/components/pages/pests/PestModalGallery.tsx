@@ -76,7 +76,7 @@ function PestGalleryCard({ item, accentIndex, onClick }: PestGalleryCardProps) {
     >
       {/* Header do card com gradiente */}
       <Box
-        h={{ base: '160px', sm: '180px' }}
+        h={{ base: '130px', sm: '148px' }}
         position="relative"
         overflow="hidden"
         display="flex"
@@ -145,7 +145,7 @@ function PestGalleryCard({ item, accentIndex, onClick }: PestGalleryCardProps) {
 
       {/* Rodapé do card */}
       <Box
-        p={{ base: '12px 14px 16px', sm: '16px 18px 20px' }}
+        p={{ base: '10px 12px 12px', sm: '12px 14px 14px' }}
         flex="1"
         style={{ background: accent.light }}
       >
@@ -182,8 +182,8 @@ export default function PestModalGallery({ items, onSelectItem }: PestModalGalle
   return (
     <SimpleGrid
       columns={{ base: 2, sm: 2, md: 3 }}
-      gap={{ base: 3, sm: 4 }}
-      my={6}
+      gap={{ base: 3, md: 3 }}
+      my={{ base: 4, md: 2 }}
     >
       {items.map((item, index) => (
         <PestGalleryCard

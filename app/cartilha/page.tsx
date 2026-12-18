@@ -161,6 +161,9 @@ export default function CartilhaPage() {
   }, [handlePrev, handleNext]);
 
   const page = getPage(currentPage);
+  const isCover = page.type === "cover";
+  const isPestGallery = page.type === "pest-gallery";
+  const isCompactPage = isCover || isPestGallery;
 
   return (
     <AppShell
@@ -171,11 +174,11 @@ export default function CartilhaPage() {
         fontFamily="body"
         id="cartilha-root"
         w="100%"
-        minH="100vh"
+        minH={{ base: "100vh", md: isCompactPage ? "auto" : "100vh" }}
         position="relative"
         overflow="hidden"
-        pt={{ base: 12, md: 8 }}
-        pb={8}
+        pt={{ base: 12, md: isCompactPage ? 0 : 8 }}
+        pb={{ base: 8, md: isCompactPage ? 0 : 8 }}
         px={4}
       >
         <Box
@@ -193,9 +196,12 @@ export default function CartilhaPage() {
         <Box
           as="main"
           maxW="1000px"
-          minH="85vh"
+          minH={{
+            base: "85vh",
+            md: isCompactPage ? "calc(100dvh - 80px)" : "85vh",
+          }}
           mx="auto"
-          my={6}
+          my={{ base: 6, md: isCompactPage ? 2 : 6 }}
           display="flex"
           flexDirection="column"
           justifyContent="space-between"
@@ -208,7 +214,11 @@ export default function CartilhaPage() {
           overflow="hidden"
           boxSizing="border-box"
           w="100%"
-          py={{ base: 4, md: 8 }}
+          pt={{ base: 4, md: isCompactPage ? 4 : 8 }}
+          pb={{
+            base: 4,
+            md: isCover ? 5 : isPestGallery ? 4 : 8,
+          }}
           px={{ base: 4, sm: 6, md: 8 }}
           minW={0}
           id="main-content"
@@ -290,6 +300,7 @@ export default function CartilhaPage() {
               onNext={handleNext}
               onGoTo={goTo}
               nextDisabled={page.type === "quiz" && !quizCompleted}
+              compact={isCover}
             />
           </Box>
         </Box>

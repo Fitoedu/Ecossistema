@@ -14,7 +14,7 @@
  *  - altText       : Texto alternativo descritivo para acessibilidade
  */
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Box, Text } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
@@ -50,10 +50,14 @@ function getRelativeX(clientX: number, container: HTMLElement): number {
 function SliderLabel({
   children,
   mobileLabel,
+  labelRef,
+  isVisible,
   side,
 }: {
   children: string
   mobileLabel?: string
+  labelRef: React.Ref<HTMLDivElement>
+  isVisible: boolean
   side: 'left' | 'right'
 }) {
   return (
@@ -61,35 +65,28 @@ function SliderLabel({
       position="absolute"
       bottom="14px"
       {...(side === 'left' ? { left: '14px' } : { right: '14px' })}
-      zIndex={10}
+      ref={labelRef}
+      zIndex={110}
       bg="rgba(10, 10, 10, 0.52)"
       backdropFilter="blur(8px)"
       border="1px solid rgba(255,255,255,0.18)"
       borderRadius="6px"
-      px="10px"
+      px="8px"
       py="4px"
-      css={{
-        "@media (max-width: 639px)": {
-          paddingInline: "8px",
-        },
-      }}
+      opacity={isVisible ? 1 : 0}
+      transition="opacity 180ms ease"
       pointerEvents="none"
       userSelect="none"
+      aria-hidden={!isVisible}
     >
       <Text
-        fontSize="0.68rem"
+        fontSize="10px"
         fontWeight="700"
         color="white"
-        letterSpacing="0.07em"
+        letterSpacing="0.02em"
         textTransform="uppercase"
         lineHeight="1"
-        css={{
-          "@media (max-width: 639px)": {
-            fontSize: "10px",
-            letterSpacing: "0.04em",
-            whiteSpace: "nowrap",
-          },
-        }}
+        whiteSpace="nowrap"
       >
         {mobileLabel ? (
           <>
@@ -216,8 +213,33 @@ export default function BeforeAfterSlider({
   altText,
 }: BeforeAfterSliderProps) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const beforeLabelRef = useRef<HTMLDivElement>(null)
+  const afterLabelRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState(0.5)  // 0 … 1
   const [isDragging, setIsDragging] = useState(false)
+  const [labelThresholds, setLabelThresholds] = useState({ left: 0.18, right: 0.18 })
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const updateThresholds = () => {
+      const width = container.clientWidth
+      const beforeLabelWidth = beforeLabelRef.current?.offsetWidth
+      const afterLabelWidth = afterLabelRef.current?.offsetWidth
+      if (!width || beforeLabelWidth === undefined || afterLabelWidth === undefined) return
+
+      setLabelThresholds({
+        left: Math.min(1, (beforeLabelWidth + 22) / width),
+        right: Math.min(1, (afterLabelWidth + 22) / width),
+      })
+    }
+
+    updateThresholds()
+    const observer = new ResizeObserver(updateThresholds)
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
 
   // ── Lógica de arrastar ──────────────────────────────────────────────────────
 
@@ -282,6 +304,8 @@ export default function BeforeAfterSlider({
   // ── Render ──────────────────────────────────────────────────────────────────
 
   const pct = `${(position * 100).toFixed(2)}%`
+  const isBeforeLabelVisible = position >= labelThresholds.left
+  const isAfterLabelVisible = position <= 1 - labelThresholds.right
 
   return (
     <motion.div
@@ -342,7 +366,6 @@ export default function BeforeAfterSlider({
             draggable={false}
             priority
           />
-          <SliderLabel side="right">{afterLabel}</SliderLabel>
         </Box>
 
         {/* ── Imagem ANTES (revelada via clip-path da esquerda) ─────────────── */}
@@ -365,11 +388,24 @@ export default function BeforeAfterSlider({
             draggable={false}
             priority
           />
-          <SliderLabel side="left" mobileLabel={beforeLabelMobile}>
-            {beforeLabel}
-          </SliderLabel>
         </Box>
         </Box>
+
+        <SliderLabel
+          side="right"
+          labelRef={afterLabelRef}
+          isVisible={isAfterLabelVisible}
+        >
+          {afterLabel}
+        </SliderLabel>
+        <SliderLabel
+          side="left"
+          labelRef={beforeLabelRef}
+          isVisible={isBeforeLabelVisible}
+          mobileLabel={beforeLabelMobile}
+        >
+          {beforeLabel}
+        </SliderLabel>
 
         {/* ── Área de arraste (largura ampliada para facilitar toque mobile) ── */}
         <Box
@@ -391,7 +427,7 @@ export default function BeforeAfterSlider({
 
       {/* ── Instrução discreta ─────────────────────────────────────────────────── */}
       <Text
-        mt={2}
+        mt={1}
         fontSize="0.7rem"
         color="#1B5E20"
         textAlign="center"

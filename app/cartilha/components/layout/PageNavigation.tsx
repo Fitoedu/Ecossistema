@@ -40,6 +40,7 @@ interface PageNavigationProps {
   onNext: () => void
   onGoTo?: (index: number) => void
   nextDisabled?: boolean
+  compact?: boolean
 }
 
 // ─── Constantes ───────────────────────────────────────────────────────────────
@@ -445,6 +446,7 @@ export default function PageNavigation({
   onNext,
   onGoTo,
   nextDisabled = false,
+  compact = false,
 }: PageNavigationProps) {
   const isFirst = currentPage === 0
   const isLast  = currentPage === totalPages - 1
@@ -467,8 +469,8 @@ export default function PageNavigation({
       }}
       borderTop="1px solid rgba(46,125,50,0.10)"
       boxShadow="0 -4px 24px rgba(0,0,0,0.06), 0 -1px 0 rgba(46,125,50,0.08)"
-      mt={{ base: 6, md: 4 }}
-      pt={4}
+      mt={{ base: 6, md: compact ? 2 : 4 }}
+      pt={{ base: 4, md: compact ? 2 : 4 }}
       pb="max(16px, env(safe-area-inset-bottom))"
       px={{ base: 2, sm: 4 }}
       css={{

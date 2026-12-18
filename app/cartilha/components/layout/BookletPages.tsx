@@ -72,7 +72,13 @@ import BeforeAfterSlider from "../ui/BeforeAfterSlider";
 import MascotSpeech from "../ui/MascotSpeech";
 import DragAndDropSorter from "../ui/DragAndDropSorter";
 
-function SectionBadge({ children }: { children: React.ReactNode }) {
+function SectionBadge({
+  children,
+  mb = 4,
+}: {
+  children: React.ReactNode;
+  mb?: number | string;
+}) {
   return (
     <Box
       display="inline-flex"
@@ -87,14 +93,20 @@ function SectionBadge({ children }: { children: React.ReactNode }) {
       borderRadius="999px"
       letterSpacing="0.06em"
       textTransform="uppercase"
-      mb={4}
+      mb={mb}
     >
       {children}
     </Box>
   );
 }
 
-function PageTitle({ children }: { children: React.ReactNode }) {
+function PageTitle({
+  children,
+  mb = 2,
+}: {
+  children: React.ReactNode;
+  mb?: number | string;
+}) {
   return (
     <Text
       as="h1"
@@ -102,7 +114,7 @@ function PageTitle({ children }: { children: React.ReactNode }) {
       fontWeight="800"
       color="#1B5E20"
       lineHeight="1.2"
-      mb={2}
+      mb={mb}
       letterSpacing="-0.01em"
     >
       {children}
@@ -118,9 +130,15 @@ function Highlight({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LeadText({ children }: { children: React.ReactNode }) {
+function LeadText({
+  children,
+  mb = 6,
+}: {
+  children: React.ReactNode;
+  mb?: number | string;
+}) {
   return (
-    <Text fontSize="1rem" color="gray.700" lineHeight="1.75" mb={6}>
+    <Text fontSize="1rem" color="gray.700" lineHeight="1.75" mb={mb}>
       {children}
     </Text>
   );
@@ -131,6 +149,7 @@ export function Callout({
   title,
   children,
   mt,
+  compact = false,
   titleColor,
   titleFontWeight,
   avatarSrc,
@@ -141,6 +160,7 @@ export function Callout({
   title: string;
   children: React.ReactNode;
   mt?: number | string;
+  compact?: boolean;
   titleColor?: string;
   titleFontWeight?: string;
   avatarSrc?: string;
@@ -173,7 +193,11 @@ export function Callout({
       bg={s.bg}
       border={`1px solid ${s.border}`}
       borderRadius="16px"
-      p={{ base: "16px 18px", sm: "20px 24px" }}
+      p={
+        compact
+          ? { base: "12px 14px", sm: "12px 16px" }
+          : { base: "16px 18px", sm: "20px 24px" }
+      }
       mt={mt}
       align="flex-start"
       gap={{ base: 3, sm: 4 }}
@@ -657,12 +681,14 @@ function IconCardsGrid({ cards }: { cards: ImageCardData[] }) {
 function CalloutList({
   callouts,
   startMt = 0,
+  compact = false,
   avatarSrc,
   avatarAlt,
   avatarObjectPosition,
 }: {
   callouts: CalloutData[];
   startMt?: number;
+  compact?: boolean;
   avatarSrc?: string;
   avatarAlt?: string;
   avatarObjectPosition?: string;
@@ -675,6 +701,7 @@ function CalloutList({
           variant={c.variant}
           title={c.title}
           mt={i === 0 ? startMt : 4}
+          compact={compact}
           avatarSrc={avatarSrc}
           avatarAlt={avatarAlt}
           avatarObjectPosition={avatarObjectPosition}
@@ -770,7 +797,7 @@ function PersonaGreeting() {
           "0 4px 12px rgba(0,0,0,0.08)",
         ].join(", ")}
         border="1.5px solid rgba(46,125,50,0.15)"
-        p={{ base: "16px", sm: "20px" }}
+        p={{ base: "16px", sm: "20px", md: "14px 16px" }}
         display="flex"
         gap={{ base: 3, sm: 4 }}
         alignItems="flex-start"
@@ -877,8 +904,8 @@ export function PageCover({ data }: { data: PageCoverData }) {
     <VStack
       gap={0}
       textAlign="center"
-      py={{ base: 1, sm: 2 }}
-      pb={{ base: 4, sm: 6 }}
+      py={{ base: 1, sm: 2, md: 0 }}
+      pb={{ base: 4, sm: 6, md: 0 }}
     >
       {/* ── Badge ── */}
       <motion.div
@@ -900,14 +927,19 @@ export function PageCover({ data }: { data: PageCoverData }) {
           letterSpacing="0.06em"
           textTransform="uppercase"
           border="1px solid rgba(46,125,50,0.2)"
-          mb={6}
+          mb={{ base: 6, md: 2 }}
         >
            Cartilha Educativa — EducaFito
         </Box>
       </motion.div>
 
       {/* ── BeforeAfterSlider — comparação fotográfica ── */}
-      <Box w="full" maxW="480px" mx="auto" mb={8}>
+      <Box
+        w="full"
+        maxW={{ base: "480px", md: "420px" }}
+        mx="auto"
+        mb={{ base: 8, md: 2 }}
+      >
         <BeforeAfterSlider
           beforeImage={data.imageComparison.before.imageSrc}
           afterImage={data.imageComparison.after.imageSrc}
@@ -919,7 +951,7 @@ export function PageCover({ data }: { data: PageCoverData }) {
           altText={data.imageComparison.altText}
         />
         <Text
-          mt={2}
+          mt={{ base: 2, md: 1 }}
           fontSize="xs"
           color="gray.500"
           fontWeight="normal"
@@ -939,11 +971,14 @@ export function PageCover({ data }: { data: PageCoverData }) {
       >
         <Text
           as="h1"
-          fontSize="clamp(2rem, 5vw, 3rem)"
+          fontSize={{
+            base: "clamp(2rem, 5vw, 3rem)",
+            md: "clamp(2rem, 4vw, 2.5rem)",
+          }}
           fontWeight="900"
           lineHeight="1.1"
           color="#1B5E20"
-          mb={3}
+          mb={{ base: 3, md: 2 }}
           letterSpacing="-0.02em"
         >
           {titleLines.map((line, i) => {
@@ -989,7 +1024,7 @@ export function PageCover({ data }: { data: PageCoverData }) {
           lineHeight="1.6"
           maxW="440px"
           mx="auto"
-          mb={5}
+          mb={{ base: 5, md: 2 }}
         >
           {data.subtitle}
         </Text>
@@ -1567,22 +1602,22 @@ export function PagePestGallery({
 }) {
   return (
     <Box>
-      <SectionBadge>{data.badgeLabel}</SectionBadge>
+      <SectionBadge mb={2}>{data.badgeLabel}</SectionBadge>
 
-      <PageTitle>
+      <PageTitle mb={1}>
         {data.title}
         {data.titleHighlight && <Highlight>{data.titleHighlight}</Highlight>}
         {data.titleSuffix}
       </PageTitle>
 
-      <LeadText>{data.leadText}</LeadText>
+      <LeadText mb={3}>{data.leadText}</LeadText>
 
       <PestModalGallery
         items={data.pestGalleryItems}
         onSelectItem={onSelectItem}
       />
 
-      {data.callouts && <CalloutList callouts={data.callouts} />}
+      {data.callouts && <CalloutList callouts={data.callouts} compact />}
     </Box>
   );
 }
