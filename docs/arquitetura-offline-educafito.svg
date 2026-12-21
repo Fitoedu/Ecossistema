@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title description">
+  <title id="title">Arquitetura geral e fluxo de persistência offline do EducaFito</title>
+  <desc id="description">Diagrama da aplicação EducaFito com módulos funcionais em Next.js e TypeScript, requisições encaminhadas pelo Service Worker, acesso à rede, Cache Storage para ativos estáticos e IndexedDB para dados estruturados disponíveis offline.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#155E43"/>
+      <stop offset="1" stop-color="#25805B"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#173B2D" flood-opacity=".08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#438466"/>
+    </marker>
+    <marker id="arrow-start" markerWidth="10" markerHeight="10" refX="2" refY="5" orient="auto">
+      <path d="M10 0L0 5L10 10Z" fill="#438466"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #18372B; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .title { font-size: 32px; font-weight: 750; letter-spacing: -.5px; }
+      .subtitle { font-size: 16px; fill: #62766B; }
+      .section { font-size: 13px; font-weight: 750; letter-spacing: 1.15px; }
+      .card-title { font-size: 17px; font-weight: 700; }
+      .body { font-size: 14px; fill: #52685C; }
+      .small { font-size: 12px; fill: #64796D; }
+      .white { fill: #fff; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="960" fill="#F5F8F5"/>
+  <circle cx="1510" cy="70" r="130" fill="#E9F1EB"/>
+  <circle cx="1510" cy="70" r="86" fill="#EFF5F0"/>
+
+  <text x="72" y="58" class="eyebrow" fill="#38815E">EDUCAFITO  /  ARQUITETURA DO SISTEMA</text>
+  <text x="72" y="105" class="title">Arquitetura geral e persistência offline</text>
+  <text x="72" y="137" class="subtitle">Aplicação orientada a funcionalidades com acesso contínuo aos recursos e dados locais.</text>
+
+  <!-- Application layer -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="184" width="520" height="431" rx="20" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <path d="M84 184H564Q584 184 584 204V247H64V204Q64 184 84 184Z" fill="url(#header)"/>
+  </g>
+  <text x="90" y="212" class="section white">CAMADA DE APRESENTAÇÃO E APLICAÇÃO</text>
+  <text x="90" y="236" font-size="13" fill="#D9EEE2">Next.js  ·  TypeScript</text>
+
+  <text x="90" y="280" class="section" fill="#587164">MÓDULOS FUNCIONAIS</text>
+  <g>
+    <rect x="88" y="299" width="224" height="92" rx="13" fill="#F1F7F2" stroke="#DFEBE1"/>
+    <circle cx="116" cy="329" r="15" fill="#D7EBDD"/>
+    <path d="M110 330c3-8 9-10 13-9-1 8-5 12-13 12m6-1 7 6" fill="none" stroke="#347C56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="328" class="card-title" font-size="15">Catálogo</text>
+    <text x="140" y="350" class="body">fitossanitário</text>
+    <text x="106" y="375" class="small">Fichas, sintomas e recomendações</text>
+
+    <rect x="328" y="299" width="232" height="92" rx="13" fill="#F1F7F2" stroke="#DFEBE1"/>
+    <circle cx="356" cy="329" r="15" fill="#D7EBDD"/>
+    <path d="M356 319l9 4v7c0 6-4 9-9 12-5-3-9-6-9-12v-7z" fill="none" stroke="#347C56" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M352 330l3 3 6-7" fill="none" stroke="#347C56" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="380" y="328" class="card-title" font-size="15">Trilhas</text>
+    <text x="380" y="350" class="body">pedagógicas</text>
+    <text x="346" y="375" class="small">Percursos e conteúdos educativos</text>
+
+    <rect x="88" y="405" width="224" height="92" rx="13" fill="#F1F7F2" stroke="#DFEBE1"/>
+    <circle cx="116" cy="435" r="15" fill="#D7EBDD"/>
+    <rect x="108" y="428" width="16" height="13" rx="2" fill="none" stroke="#347C56" stroke-width="1.8"/>
+    <path d="M114 431l6 3.5-6 3.5z" fill="#347C56"/>
+    <text x="140" y="434" class="card-title" font-size="15">Repertório</text>
+    <text x="140" y="456" class="body">multimídia</text>
+    <text x="106" y="481" class="small">Imagens, vídeos e materiais</text>
+
+    <rect x="328" y="405" width="232" height="92" rx="13" fill="#F1F7F2" stroke="#DFEBE1"/>
+    <circle cx="356" cy="435" r="15" fill="#D7EBDD"/>
+    <path d="M348 442v-8m6 8v-14m6 14v-10m6 10v-17" fill="none" stroke="#347C56" stroke-width="2" stroke-linecap="round"/>
+    <text x="380" y="434" class="card-title" font-size="15">Painel</text>
+    <text x="380" y="456" class="body">institucional</text>
+    <text x="346" y="481" class="small">Informações e visão institucional</text>
+  </g>
+  <rect x="88" y="523" width="472" height="62" rx="12" fill="#F8FAF8" stroke="#E8EEE9"/>
+  <text x="108" y="548" class="section" fill="#587164">INTERFACE RESPONSIVA</text>
+  <text x="108" y="570" class="body">Componentes reativos  ·  Tailwind CSS  ·  renderização híbrida</text>
+
+  <!-- Main request flow -->
+  <path d="M584 390H654" fill="none" stroke="#438466" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="584" y="348" width="70" height="27" rx="13.5" fill="#F5F8F5"/>
+  <text x="619" y="366" text-anchor="middle" class="small">requisições</text>
+
+  <!-- Service worker -->
+  <g filter="url(#shadow)">
+    <rect x="666" y="270" width="354" height="292" rx="20" fill="#FFFFFF" stroke="#DCE8DF"/>
+    <path d="M686 270H1000Q1020 270 1020 290V342H666V290Q666 270 686 270Z" fill="#EAF3EC"/>
+  </g>
+  <circle cx="704" cy="306" r="20" fill="#D4E8D9"/>
+  <path d="M704 293v7m0 12v7m-13-13h7m12 0h7m-22-9 5 5m8 8 5 5m0-18-5 5m-8 8-5 5" fill="none" stroke="#26734E" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="704" cy="306" r="5" fill="#26734E"/>
+  <text x="737" y="303" class="card-title">Service Worker</text>
+  <text x="737" y="325" class="body">proxy de rede programável</text>
+  <text x="696" y="377" class="section" fill="#587164">INTERCEPTA E DIRECIONA REQUISIÇÕES</text>
+  <rect x="696" y="394" width="294" height="57" rx="11" fill="#F1F7F2"/>
+  <text x="714" y="418" class="card-title" font-size="15">Cache First</text>
+  <text x="714" y="438" class="small">Ativos estáticos: HTML, CSS, JS, ícones e imagens</text>
+  <rect x="696" y="465" width="294" height="68" rx="11" fill="#FFF8E9" stroke="#F0E4C6"/>
+  <circle cx="716" cy="488" r="5" fill="#D99C32"/>
+  <text x="731" y="492" class="card-title" font-size="14">Operação offline</text>
+  <text x="714" y="515" class="small">Entrega recursos locais quando a rede não está disponível</text>
+
+  <!-- Network -->
+  <path d="M1020 390H1095" fill="none" stroke="#438466" stroke-width="3" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <rect x="1020" y="348" width="75" height="27" rx="13.5" fill="#F5F8F5"/>
+  <text x="1057" y="366" text-anchor="middle" class="small">online</text>
+  <g filter="url(#shadow)">
+    <rect x="1107" y="310" width="420" height="160" rx="20" fill="#FFFFFF" stroke="#DCE8DF"/>
+  </g>
+  <circle cx="1160" cy="365" r="25" fill="#EAF3EC"/>
+  <circle cx="1160" cy="365" r="15" fill="none" stroke="#347C56" stroke-width="1.8"/>
+  <path d="M1145 365h30m-15-15c5 5 7 10 7 15s-2 10-7 15m0-30c-5 5-7 10-7 15s2 10 7 15" fill="none" stroke="#347C56" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1200" y="356" class="section" fill="#587164">REDE</text>
+  <text x="1200" y="382" class="card-title">Serviços e recursos remotos</text>
+  <text x="1200" y="408" class="body">Sincronização e busca de recursos online</text>
+  <text x="1200" y="435" class="small">A conexão não é necessária para consultar dados locais</text>
+
+  <!-- Local storage heading -->
+  <text x="64" y="660" class="section" fill="#587164">ARMAZENAMENTO LOCAL</text>
+
+  <!-- IndexedDB -->
+  <path d="M324 615V687" fill="none" stroke="#438466" stroke-width="2.5" stroke-dasharray="6 6" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <rect x="286" y="631" width="76" height="23" rx="11.5" fill="#F5F8F5"/>
+  <text x="324" y="647" text-anchor="middle" class="small">leitura / gravação</text>
+  <g filter="url(#shadow)">
+    <rect x="64" y="693" width="520" height="166" rx="18" fill="#FFFFFF" stroke="#DCE8DF"/>
+  </g>
+  <rect x="64" y="693" width="8" height="166" rx="4" fill="#4B9369"/>
+  <circle cx="111" cy="738" r="23" fill="#EAF3EC"/>
+  <ellipse cx="111" cy="731" rx="11" ry="5" fill="none" stroke="#347C56" stroke-width="1.7"/>
+  <path d="M100 731v14c0 3 5 5 11 5s11-2 11-5v-14m-22 7c0 3 5 5 11 5s11-2 11-5" fill="none" stroke="#347C56" stroke-width="1.7"/>
+  <text x="151" y="732" class="card-title">IndexedDB</text>
+  <text x="151" y="756" class="body">Banco de dados local orientado a objetos</text>
+  <rect x="90" y="785" width="222" height="42" rx="9" fill="#F1F7F2"/>
+  <text x="104" y="811" class="small">Fichas fitossanitárias</text>
+  <rect x="324" y="785" width="234" height="42" rx="9" fill="#F1F7F2"/>
+  <text x="338" y="811" class="small">Conteúdos pedagógicos</text>
+  <text x="90" y="846" class="small">Consultas e filtragens locais, mesmo sem conexão</text>
+
+  <!-- Cache Storage -->
+  <path d="M843 562V687" fill="none" stroke="#438466" stroke-width="2.5" stroke-dasharray="6 6" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <rect x="805" y="603" width="76" height="23" rx="11.5" fill="#F5F8F5"/>
+  <text x="843" y="619" text-anchor="middle" class="small">leitura / gravação</text>
+  <g filter="url(#shadow)">
+    <rect x="666" y="693" width="354" height="166" rx="18" fill="#FFFFFF" stroke="#DCE8DF"/>
+  </g>
+  <rect x="666" y="693" width="8" height="166" rx="4" fill="#6BA77E"/>
+  <circle cx="713" cy="738" r="23" fill="#EAF3EC"/>
+  <path d="M703 728h20v19h-20zM707 733h12m-12 5h12m-12 5h8" fill="none" stroke="#347C56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="753" y="732" class="card-title">Cache Storage API</text>
+  <text x="753" y="756" class="body">Armazenamento de respostas e ativos estáticos</text>
+  <rect x="692" y="785" width="302" height="42" rx="9" fill="#F1F7F2"/>
+  <text x="710" y="811" class="small">HTML  ·  CSS  ·  JavaScript  ·  ícones  ·  imagens</text>
+  <text x="692" y="846" class="small">Estratégia Cache First para recursos estáticos</text>
+
+  <!-- Legend and figure note -->
+  <line x1="1082" y1="730" x2="1140" y2="730" stroke="#438466" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="1154" y="735" class="small">fluxo de requisição / resposta</text>
+  <line x1="1082" y1="766" x2="1140" y2="766" stroke="#438466" stroke-width="2.5" stroke-dasharray="6 6" marker-start="url(#arrow-start)" marker-end="url(#arrow)"/>
+  <text x="1154" y="771" class="small">leitura / gravação local</text>
+  <rect x="1082" y="805" width="445" height="54" rx="11" fill="#EAF3EC"/>
+  <text x="1102" y="829" class="section" fill="#286B49">DISPONIBILIDADE CONTÍNUA</text>
+  <text x="1102" y="849" class="small">A rede complementa — não bloqueia — o acesso ao conteúdo local.</text>
+
+  <line x1="64" y1="899" x2="1527" y2="899" stroke="#DFE8E0"/>
+  <text x="64" y="928" class="small">Figura 1 · Arquitetura geral e fluxo de persistência offline do EducaFito</text>
+  <text x="1527" y="928" text-anchor="end" class="small">Fonte: Elaborado pelo autor (2026).</text>
+</svg>

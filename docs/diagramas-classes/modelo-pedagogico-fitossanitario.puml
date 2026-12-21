@@ -1,0 +1,92 @@
+@startuml
+title EducaFito - Modelo de classes pedagogico e fitossanitario
+
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam classFontColor #18372B
+skinparam classBorderColor #A8BDB0
+skinparam classBackgroundColor #FFFFFF
+skinparam ArrowColor #438466
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 55
+
+class Usuario {
+  - id: UUID
+  - nome: String
+  - avatarUrl: String
+  - perfil: String
+  + consultarProgresso(): ProgressoAula[]
+  + listarCertificados(): Certificado[]
+}
+
+class NivelPedagogico {
+  - id: UUID
+  - nome: String
+  - ordem: 1..4
+  - descricao: String
+  + listarAulas(): Aula[]
+  + listarFichas(): ConteudoFitossanitario[]
+}
+
+class Aula {
+  - id: UUID
+  - titulo: String
+  - duracao: String
+  - ordem: Integer
+  - publicada: Boolean
+  + marcarConcluida(): void
+}
+
+class ConteudoFitossanitario {
+  - id: UUID
+  - cultura: String
+  - agenteCausal: String
+  - sintomas: String
+  - estrategiasMIP: String[]
+  + buscarPorCultura(): List
+}
+
+class ProgressoAula {
+  - id: UUID
+  - concluida: Boolean
+  - percentual: Integer
+  - dataConclusao: Date
+  + registrarConclusao(): void
+  + atualizarPercentual(): Integer
+}
+
+class TentativaQuiz {
+  - id: UUID
+  - categoria: String
+  - pontuacao: Float
+  - acertos / totalQuestoes: Integer
+  - realizadaEm: Date
+  + calcularResultado(): Float
+  + estaAprovada(): Boolean
+}
+
+class Certificado {
+  - id: UUID
+  - codigoValidacao: String
+  - emitidoEm: Date
+  - cargaHoraria: String
+  + emitir(): Certificado
+  + validar(codigo: String): Boolean
+}
+
+NivelPedagogico "1" -- "1..*" Aula : organiza
+NivelPedagogico "1" -- "0..*" ConteudoFitossanitario : disponibiliza
+Usuario "1" -- "0..*" ProgressoAula : acompanha
+Aula "1" -- "0..*" ProgressoAula : registra
+Usuario "1" -- "0..*" TentativaQuiz : realiza
+Usuario "1" -- "0..*" Certificado : recebe
+TentativaQuiz "1" -- "0..1" Certificado : aprovada gera
+
+note bottom of NivelPedagogico
+  O atributo ordem representa os quatro niveis descritos no modelo.
+end note
+note bottom of Certificado
+  Emissao condicionada a conclusao das aulas e aprovacao no quiz.
+end note
+@enduml
