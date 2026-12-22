@@ -1,29 +1,12 @@
 'use client'
 
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-import { useState, useCallback, useEffect, useRef, type ReactNode } from 'react'
-=======
-import { useState, useCallback } from 'react'
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
+import { useState, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
 import { Box, Text, VStack, HStack } from '@chakra-ui/react'
 import { CheckCircle, XCircle, ChevronRight, Trophy, RotateCcw, Lightbulb } from 'lucide-react'
 
 interface Option   { id: string; text: string }
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-interface Question {
-  id: number
-  text: string
-  options: Option[]
-  correctId: string
-  explanation: ReactNode
-  icon: LucideIcon
-}
-
-// ─── Dados das perguntas ──────────────────────────────────────────────────────
-=======
 interface Question { id: number; text: string; options: Option[]; correctId: string; explanation: string; emoji: string }
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
 
 const QUESTIONS: Question[] = [
   {
@@ -32,21 +15,12 @@ const QUESTIONS: Question[] = [
     text: 'O que é Fitossanidade?',
     options: [
       { id: 'a', text: 'A ciência que estuda apenas os remédios naturais.' },
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-      { id: 'b', text: 'A área responsável pela saúde e proteção das plantas contra pragas agrícolas.' },
-      { id: 'c', text: 'Um tipo de cultivo orgânico sem uso de qualquer produto.' },
-      { id: 'd', text: 'O processo de irrigação dos campos agrícolas.' },
-    ],
-    correctId: 'b',
-    explanation: 'Fitossanidade zela pela saúde das plantas, prevenindo e controlando pragas agrícolas, para garantir colheitas saudáveis.',
-=======
       { id: 'b', text: 'A área responsável pela saúde e proteção das plantas contra pragas e doenças.' },
       { id: 'c', text: 'Um tipo de plantação orgânica sem uso de qualquer produto.' },
       { id: 'd', text: 'O processo de irrigação dos campos agrícolas.' },
     ],
     correctId: 'b',
     explanation: 'Fitossanidade zela pela saúde das plantas, prevenindo e controlando pragas, doenças e plantas invasoras para garantir colheitas saudáveis.',
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
   },
   {
     id: 2,
@@ -72,15 +46,7 @@ const QUESTIONS: Question[] = [
       { id: 'd', text: 'A podridão-seca da soja no Cerrado.' },
     ],
     correctId: 'b',
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-    explanation: (
-      <>
-        A vassoura-de-bruxa — causada pelo fungo <i>Rhizoctonia theobromae</i> (sin. <i>Ceratobasidium theobromae</i>) — é uma praga agrícola relevante que afeta a mandioca na Região Norte, podendo reduzir até 90% da produção.
-      </>
-    ),
-=======
     explanation: 'A vassoura-de-bruxa (fungo Moniliophthora perniciosa) é uma praga relevante que afeta a mandioca na Região Norte, podendo reduzir até 90% da produção.',
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
   },
   {
     id: 4,
@@ -106,11 +72,7 @@ const QUESTIONS: Question[] = [
       { id: 'd', text: 'Monitorar regularmente a lavoura.' },
     ],
     correctId: 'c',
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-    explanation: 'Transportar plantas sem verificar a origem facilita a disseminação de pragas agrícolas entre regiões — o risco mais simples de evitar.',
-=======
     explanation: 'Transportar plantas sem verificar a origem facilita a disseminação de pragas e doenças entre regiões — o risco mais simples de evitar.',
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
   },
 ]
 
@@ -177,9 +139,9 @@ function AnswerCard({
     })
   }, [controls])
 
-  useState(() => {
-    if (status === 'wrong') shake()
-  })
+  useEffect(() => {
+    if (status === 'wrong') void shake()
+  }, [status, shake])
 
   const styles = {
     idle:     { bg: '#FFFFFF',  border: '2px solid #E8EDE9', letterBg: 'rgba(46,125,50,0.08)', letterColor: '#2E7D32', shadow: '0 2px 8px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.9) inset' },
@@ -279,14 +241,6 @@ function ResultScreen({
   onRetry: () => void
 }) {
   const tier = getResultTier(score, total)
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-  const TierIcon = tier.icon
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [])
-=======
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
 
   return (
     <motion.div
@@ -294,15 +248,7 @@ function ResultScreen({
       animate={{ opacity: 1, y: 0,  scale: 1 }}
       transition={{ type: 'spring', stiffness: 220, damping: 24 }}
     >
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-      <VStack
-        gap={8}
-        pb={6}
-      >
-        {/* Card de resultado */}
-=======
       <VStack gap={5} pb={6}>
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
         <Box
           w="full"
           borderRadius="24px"
@@ -478,12 +424,6 @@ export default function QuizGamificado() {
   const [revealed,  setRevealed]  = useState(false)
   const [answers,   setAnswers]   = useState<(string | null)[]>(Array(QUESTIONS.length).fill(null))
   const [finished,  setFinished]  = useState(false)
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-  const questionCardRef = useRef<HTMLDivElement>(null)
-  const previousQuestionRef = useRef(currentQ)
-=======
-  const [wrongAnim, setWrongAnim] = useState(false)
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
 
   const question = QUESTIONS[currentQ]
   const isLast   = currentQ === QUESTIONS.length - 1
@@ -493,20 +433,6 @@ export default function QuizGamificado() {
     0,
   )
 
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-  useEffect(() => {
-    if (previousQuestionRef.current === currentQ) return
-    previousQuestionRef.current = currentQ
-
-    const scrollFrame = window.requestAnimationFrame(() => {
-      questionCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
-
-    return () => window.cancelAnimationFrame(scrollFrame)
-  }, [currentQ])
-
-=======
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
   const handleSelect = useCallback((optId: string) => {
     if (revealed) return
     setSelected(optId)
@@ -518,11 +444,7 @@ export default function QuizGamificado() {
     newAnswers[currentQ] = selected
     setAnswers(newAnswers)
     setRevealed(true)
-    if (selected !== question.correctId) {
-      setWrongAnim(true)
-      setTimeout(() => setWrongAnim(false), 600)
-    }
-  }, [selected, answers, currentQ, question.correctId])
+  }, [selected, answers, currentQ])
 
   const handleNext = useCallback(() => {
     if (isLast) {
@@ -531,7 +453,6 @@ export default function QuizGamificado() {
       setCurrentQ(q => q + 1)
       setSelected(null)
       setRevealed(false)
-      setWrongAnim(false)
     }
   }, [isLast])
 
@@ -541,7 +462,6 @@ export default function QuizGamificado() {
     setRevealed(false)
     setAnswers(Array(QUESTIONS.length).fill(null))
     setFinished(false)
-    setWrongAnim(false)
   }, [])
 
   if (finished) {
@@ -557,12 +477,7 @@ export default function QuizGamificado() {
 
   return (
     <Box>
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-      {/* Cabeçalho do Quiz */}
-      <VStack textAlign="center" gap={2} mb={{ base: 5, sm: 7 }}>
-=======
       <VStack textAlign="center" gap={2} mb={7}>
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
         <Box
           display="inline-flex"
           alignItems="center"
@@ -600,26 +515,6 @@ export default function QuizGamificado() {
         <QuizProgress current={currentQ} total={QUESTIONS.length} />
       </Box>
 
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-      {/* Card da pergunta */}
-      <Box
-        ref={questionCardRef}
-        scrollMarginTop={{ base: '88px', md: '32px' }}
-      >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentQ}
-            initial={{ opacity: 0, x: 40, scale: 0.98 }}
-            animate={{ opacity: 1, x: 0,  scale: 1 }}
-            exit={{ opacity: 0, x: -40, scale: 0.98 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-          >
-            <Box
-              bg="white"
-              borderRadius="22px"
-              boxShadow="0 8px 32px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.05)"
-              border="1.5px solid rgba(46,125,50,0.1)"
-=======
       <AnimatePresence mode="wait">
         <motion.div
           key={currentQ}
@@ -644,48 +539,11 @@ export default function QuizGamificado() {
               alignItems="center"
               gap={3}
               position="relative"
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
               overflow="hidden"
               mb={4}
             >
               {/* Cabeçalho verde da pergunta */}
               <Box
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-                bg="linear-gradient(135deg, #2E7D32, #43A047)"
-                px={{ base: 4, sm: 5 }}
-                py={4}
-                display="flex"
-                alignItems="center"
-                gap={3}
-                position="relative"
-                overflow="hidden"
-              >
-                <Box position="absolute" w="80px" h="80px" borderRadius="50%"
-                  bg="rgba(255,255,255,0.08)" bottom="-30px" right="-20px" aria-hidden="true" />
-                <Box
-                  w={{ base: '34px', sm: '38px' }}
-                  h={{ base: '34px', sm: '38px' }}
-                  bg="rgba(255,255,255,0.15)"
-                  borderRadius="12px"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  flexShrink={0}
-                  aria-hidden="true"
-                >
-                  <QuestionIcon size={20} color="white" strokeWidth={2} />
-                </Box>
-                <Box>
-                  <Text fontSize="0.6rem" fontWeight="700" textTransform="uppercase"
-                    letterSpacing="0.1em" color="rgba(255,255,255,0.7)" mb="2px">
-                    Pergunta {currentQ + 1}
-                  </Text>
-                  <Text
-                    fontSize={{ base: '0.88rem', sm: '0.95rem' }}
-                    fontWeight="700"
-                    color="white"
-                    lineHeight="1.35"
-=======
                 w="38px" h="38px"
                 bg="rgba(255,255,255,0.15)"
                 borderRadius="12px"
@@ -751,75 +609,13 @@ export default function QuizGamificado() {
                     display="flex"
                     alignItems="flex-start"
                     gap={3}
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
                   >
-                    {question.text}
-                  </Text>
-                </Box>
-              </Box>
-
-              {/* Opções de resposta */}
-              <VStack gap="10px" p={{ base: 4, sm: 5 }} align="stretch">
-                {question.options.map((opt) => {
-                  let status: AnswerStatus = 'idle'
-                  if (revealed) {
-                    if (opt.id === question.correctId)     status = 'correct'
-                    else if (opt.id === selected)          status = 'wrong'
-                    else                                   status = 'dim'
-                  } else {
-                    if (opt.id === selected)               status = 'selected'
-                  }
-
-                  return (
-                    <AnswerCard
-                      key={opt.id}
-                      opt={opt}
-                      status={status}
-                      isRevealed={revealed}
-                      onSelect={() => handleSelect(opt.id)}
+                    <Lightbulb
+                      size={20}
+                      color="#F57F17"
+                      strokeWidth={2}
+                      style={{ flexShrink: 0, marginTop: 2 }}
                     />
-<<<<<<< HEAD:app/cartilha/components/pages/quiz/Quiz.tsx
-                  )
-                })}
-              </VStack>
-
-              {/* Painel de explicação */}
-              <AnimatePresence>
-                {revealed && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                    style={{ overflow: 'hidden' }}
-                  >
-                    <Box
-                      mx={{ base: 4, sm: 5 }}
-                      mb={{ base: 4, sm: 5 }}
-                      bg={selected === question.correctId ? '#E8F5E9' : '#FFF3E0'}
-                      border={`1.5px solid ${selected === question.correctId ? '#A5D6A7' : '#FFCC80'}`}
-                      borderRadius="16px"
-                      p={{ base: '12px 16px', sm: '16px 20px' }}
-                      display="flex"
-                      alignItems="flex-start"
-                      gap={3}
-                    >
-                      <Lightbulb
-                        size={20}
-                        color="#F57F17"
-                        strokeWidth={2}
-                        style={{ flexShrink: 0, marginTop: 2 }}
-                      />
-                      <Box>
-                        <Text fontSize="0.75rem" fontWeight="700" color="#E65100" mb="4px"
-                          textTransform="uppercase" letterSpacing="0.06em">
-                          Explicação
-                        </Text>
-                        <Text fontSize={{ base: '0.82rem', sm: '0.85rem' }} color="#212121" lineHeight="1.65">
-                          {question.explanation}
-                        </Text>
-                      </Box>
-=======
                     <Box>
                       <Text fontSize="0.75rem" fontWeight="700" color="#E65100" mb="4px"
                         textTransform="uppercase" letterSpacing="0.06em">
@@ -828,15 +624,14 @@ export default function QuizGamificado() {
                       <Text fontSize="0.85rem" color="#212121" lineHeight="1.65">
                         {question.explanation}
                       </Text>
->>>>>>> bea7eeb1ec68951e24da7ddd63b96ea59716733b:src/features/cartilha/components/Quiz.tsx
                     </Box>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </Box>
+                  </Box>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Box>
           </motion.div>
         </AnimatePresence>
-      </Box>
 
       <AnimatePresence mode="wait">
         {!revealed ? (
