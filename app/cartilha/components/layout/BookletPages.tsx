@@ -44,6 +44,7 @@ import {
 } from "lucide-react";
 import PestModalGallery from "../pages/pests/PestModalGallery";
 import Quiz from "../pages/quiz/Quiz";
+import type { CartilhaQuizState } from "../../useCartilhaState";
 import { ImageDiscoveryHotspotGrid } from "../ui/ImageDiscoveryHotspot";
 import InvasivePlantGallery from "../pages/cases/InvasivePlantGallery";
 import AllyGallery from "../pages/allies/AllyGallery";
@@ -3605,15 +3606,24 @@ export function PageQuiz({
   data,
   onComplete,
   onReset,
+  quizState,
+  onStateChange,
 }: {
   data: PageQuizData
   onComplete?: () => void
   onReset?: () => void
+  quizState: CartilhaQuizState
+  onStateChange: (state: CartilhaQuizState) => void
 }) {
   return (
     <Box>
       <SectionBadge>{data.badgeLabel}</SectionBadge>
-      <Quiz onComplete={onComplete} onReset={onReset} />
+      <Quiz
+        onComplete={onComplete}
+        onReset={onReset}
+        initialState={quizState}
+        onStateChange={onStateChange}
+      />
     </Box>
   );
 }

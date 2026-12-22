@@ -22,6 +22,7 @@ import {
   XCircle,
   type LucideIcon,
 } from 'lucide-react'
+import type { CartilhaQuizState } from '../../../useCartilhaState'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -494,15 +495,19 @@ function ResultScreen({
 export default function QuizGamificado({
   onComplete,
   onReset,
+  initialState,
+  onStateChange,
 }: {
   onComplete?: () => void
   onReset?: () => void
+  initialState: CartilhaQuizState
+  onStateChange: (state: CartilhaQuizState) => void
 }) {
-  const [currentQ,  setCurrentQ]  = useState(0)
-  const [selected,  setSelected]  = useState<string | null>(null)
-  const [revealed,  setRevealed]  = useState(false)
-  const [answers,   setAnswers]   = useState<(string | null)[]>(Array(QUESTIONS.length).fill(null))
-  const [finished,  setFinished]  = useState(false)
+  const [currentQ, setCurrentQ] = useState(initialState.currentQuestion)
+  const [selected, setSelected] = useState<string | null>(initialState.selected)
+  const [revealed, setRevealed] = useState(initialState.revealed)
+  const [answers, setAnswers] = useState<(string | null)[]>(initialState.answers)
+  const [finished, setFinished] = useState(initialState.finished)
   const questionCardRef = useRef<HTMLDivElement>(null)
   const previousQuestionRef = useRef(currentQ)
 
@@ -514,6 +519,16 @@ export default function QuizGamificado({
     (acc, ans, idx) => (ans === QUESTIONS[idx].correctId ? acc + 1 : acc),
     0,
   )
+
+  useEffect(() => {
+    onStateChange({
+      currentQuestion: currentQ,
+      selected,
+      revealed,
+      answers,
+      finished,
+    })
+  }, [answers, currentQ, finished, onStateChange, revealed, selected])
 
   useEffect(() => {
     if (previousQuestionRef.current === currentQ) return

@@ -29,6 +29,9 @@ import {
   type PestGalleryItemData,
   type PageAmapaCasesData,
 } from "./data/cartilha-data";
+import useCartilhaState, {
+  type CartilhaQuizState,
+} from "./useCartilhaState";
 
 /* ─────────────────────────────────────────────────────────────────────────
    renderPage — o switch passa onSelectItem apenas para 'pest-gallery'
@@ -41,6 +44,8 @@ function renderPage(
   onGoTo: (pageIndex: number) => void,
   onQuizComplete: () => void,
   onQuizReset: () => void,
+  quizState: CartilhaQuizState,
+  onQuizStateChange: (state: CartilhaQuizState) => void,
 ) {
   switch (page.type) {
     case "cover":
@@ -69,6 +74,8 @@ function renderPage(
           data={page}
           onComplete={onQuizComplete}
           onReset={onQuizReset}
+          quizState={quizState}
+          onStateChange={onQuizStateChange}
         />
       );
     case "find-the-hero":
@@ -81,11 +88,17 @@ function renderPage(
 }
 
 export default function CartilhaPage() {
-  const [currentPage, setCurrentPage] = useState(0);
+  const {
+    currentPage,
+    setCurrentPage,
+    quizState,
+    setQuizState,
+    isHydrated,
+  } = useCartilhaState();
   const [animKey, setAnimKey] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
-  const [quizCompleted, setQuizCompleted] = useState(false);
   const [quizNavigationMessage, setQuizNavigationMessage] = useState("");
+  const quizCompleted = quizState.finished;
 
   /* ── Estado do modal de praga — mantido AQUI, fora do PageTransitionWrapper ── */
   const [pestDialogOpen, setPestDialogOpen] = useState(false);
@@ -127,7 +140,7 @@ export default function CartilhaPage() {
       setAnimKey((k) => k + 1);
       window.scrollTo({ top: 0, behavior: "auto" });
     },
-    [currentPage, quizCompleted],
+    [currentPage, quizCompleted, setCurrentPage],
   );
 
   useEffect(() => {
@@ -148,6 +161,20 @@ export default function CartilhaPage() {
     () => goTo(currentPage + 1),
     [currentPage, goTo],
   );
+  const handleQuizStateChange = useCallback(
+    (state: CartilhaQuizState) => setQuizState(state),
+    [setQuizState],
+  );
+  const handleQuizReset = useCallback(() => {
+    setQuizState({
+      currentQuestion: 0,
+      selected: null,
+      revealed: false,
+      answers: Array(5).fill(null),
+      finished: false,
+    });
+    setQuizNavigationMessage("");
+  }, [setQuizState]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -164,6 +191,39 @@ export default function CartilhaPage() {
   const isCover = page.type === "cover";
   const isPestGallery = page.type === "pest-gallery";
   const isCompactPage = isCover || isPestGallery;
+
+  if (!isHydrated) {
+    return (
+      <AppShell
+        title="Cartilha Interativa"
+        description="Carregando cartilha..."
+      >
+        <Box
+          id="cartilha-root"
+          w="100%"
+          minH="100vh"
+          px={4}
+          py={{ base: 6, md: 8 }}
+          display="flex"
+          alignItems="stretch"
+        >
+          <Box
+            as="main"
+            w="100%"
+            maxW="1000px"
+            minH="85vh"
+            mx="auto"
+            my={{ base: 6, md: 2 }}
+            bg="#F5F5F5"
+            border="2px solid rgba(255, 255, 255, 0.8)"
+            borderRadius="2xl"
+            aria-busy="true"
+            aria-label="Carregando cartilha"
+          />
+        </Box>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell
@@ -264,13 +324,11 @@ export default function CartilhaPage() {
                 handleSelectPest,
                 goTo,
                 () => {
-                  setQuizCompleted(true);
                   setQuizNavigationMessage("");
                 },
-                () => {
-                  setQuizCompleted(false);
-                  setQuizNavigationMessage("");
-                },
+                handleQuizReset,
+                quizState,
+                handleQuizStateChange,
               )}
             </PageTransitionWrapper>
           </Box>
