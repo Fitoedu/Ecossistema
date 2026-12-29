@@ -124,9 +124,9 @@ export default function AmapaCasesSection() {
     <Box
       position="relative"
       pt={{ base: 6, sm: 8 }}
-      pb={{ base: 3, sm: 8 }}
-      px={{ base: 3, sm: 4 }}
-      borderRadius="24px"
+      pb={{ base: 4, sm: 8 }}
+      px={{ base: 2.5, sm: 4 }}
+      borderRadius={{ base: 'md', md: '2xl' }}
       overflow="hidden"
       /* Fundo claro botânico com glassmorphism */
       bg="rgba(255, 255, 255, 0.88)"
@@ -186,7 +186,7 @@ export default function AmapaCasesSection() {
       <Box position="relative" zIndex={1}>
         <SectionHeader />
 
-        <SimpleGrid columns={{ base: 1, sm: 2 }} gap={{ base: 5, sm: 6 }}>
+        <SimpleGrid columns={{ base: 1, sm: 2 }} gap={{ base: 4, sm: 6 }}>
           {AMAPA_CASES.map((caseData, idx) => (
             <AmapaCaseCard
               key={caseData.id}

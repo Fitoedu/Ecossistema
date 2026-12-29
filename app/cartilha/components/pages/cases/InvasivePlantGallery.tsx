@@ -175,7 +175,7 @@ export default function InvasivePlantGallery({
 
   return (
     <>
-      <SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 3, sm: 4 }} my={6}>
+      <SimpleGrid columns={{ base: 2, md: 4 }} gap={{ base: 2.5, sm: 4 }} my={6}>
         {items.map((item) => (
           <Box
             key={item.label}
@@ -216,8 +216,14 @@ export default function InvasivePlantGallery({
                 Ampliar
               </Box>
             </Box>
-            <Box p={{ base: 3, sm: 4 }} bg="green.50">
-              <Text fontSize={{ base: '0.78rem', sm: '0.9rem' }} fontWeight="800" color="green.900">
+            <Box p={{ base: 3.5, sm: 4 }} bg="green.50">
+              <Text
+                fontSize={{ base: 'sm', sm: '0.9rem' }}
+                fontWeight="800"
+                color="green.900"
+                lineHeight={{ base: '1.25', sm: 'normal' }}
+                textWrap={{ base: 'balance', sm: 'wrap' }}
+              >
                 {item.label}
               </Text>
               <Text mt={1} fontSize="0.68rem" color="gray.600">

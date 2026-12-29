@@ -202,8 +202,8 @@ export default function CartilhaPage() {
           id="cartilha-root"
           w="100%"
           minH="100vh"
-          px={4}
-          py={{ base: 6, md: 8 }}
+          px={{ base: 0, sm: 4 }}
+          py={{ base: 0, sm: 6, md: 8 }}
           display="flex"
           alignItems="stretch"
         >
@@ -213,10 +213,10 @@ export default function CartilhaPage() {
             maxW="1000px"
             minH="85vh"
             mx="auto"
-            my={{ base: 6, md: 2 }}
+            my={{ base: 0, sm: 6, md: 2 }}
             bg="#F5F5F5"
             border="2px solid rgba(255, 255, 255, 0.8)"
-            borderRadius="2xl"
+            borderRadius={{ base: "md", md: "2xl" }}
             aria-busy="true"
             aria-label="Carregando cartilha"
           />
@@ -236,15 +236,18 @@ export default function CartilhaPage() {
         w="100%"
         minH={{ base: "100vh", md: isCompactPage ? "auto" : "100vh" }}
         position="relative"
-        overflow="hidden"
-        pt={{ base: 12, md: isCompactPage ? 0 : 8 }}
-        pb={{ base: 8, md: isCompactPage ? 0 : 8 }}
-        px={4}
+        overflow={{ base: "visible", md: "hidden" }}
+        overflowX={{ base: "clip", md: "hidden" }}
+        pt={{ base: 0, sm: 12, md: isCompactPage ? 0 : 8 }}
+        pb={{ base: 0, sm: 8, md: isCompactPage ? 0 : 8 }}
+        px={{ base: 0, sm: 4, md: 4 }}
+        bg={{ base: "white", md: "transparent" }}
       >
         <Box
           position="absolute"
           inset={0}
           zIndex={0}
+          display={{ base: "none", md: "block" }}
           backgroundImage="url('/images/fundo-floresta.jpg')"
           backgroundSize="cover"
           backgroundPosition="center"
@@ -261,7 +264,7 @@ export default function CartilhaPage() {
             md: isCompactPage ? "calc(100dvh - 80px)" : "85vh",
           }}
           mx="auto"
-          my={{ base: 6, md: isCompactPage ? 2 : 6 }}
+          my={{ base: 0, sm: 6, md: isCompactPage ? 2 : 6 }}
           display="flex"
           flexDirection="column"
           justifyContent="space-between"
@@ -269,7 +272,7 @@ export default function CartilhaPage() {
           zIndex={1}
           bg="white"
           border="2px solid rgba(255, 255, 255, 0.8)"
-          borderRadius="2xl"
+          borderRadius={{ base: "md", md: "2xl" }}
           boxShadow="0 20px 45px -10px rgba(20, 50, 20, 0.3)"
           overflow="hidden"
           boxSizing="border-box"
@@ -279,32 +282,9 @@ export default function CartilhaPage() {
             base: 4,
             md: isCover ? 5 : isPestGallery ? 4 : 8,
           }}
-          px={{ base: 4, sm: 6, md: 8 }}
+          px={{ base: 3, sm: 6, md: 8 }}
           minW={0}
           id="main-content"
-          css={
-            page.id === "p7" ||
-            page.id === "p8" ||
-            page.id === "p9" ||
-            page.id === "p10" ||
-            page.id === "p11" ||
-            page.id === "p12" ||
-            page.id === "p13" ||
-            page.id === "p14" ||
-            page.id === "p15" ||
-            page.id === "p16" ||
-            page.id === "p17" ||
-            page.id === "p18" ||
-            page.id === "p19" ||
-            page.id === "p20"
-              ? {
-                  "@media (max-width: 639px)": {
-                    width: "calc(100% - 16px)",
-                    marginInline: "auto",
-                  },
-                }
-              : undefined
-          }
         >
           <Box
             w="100%"

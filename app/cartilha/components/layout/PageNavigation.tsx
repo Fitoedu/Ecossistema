@@ -471,10 +471,13 @@ export default function PageNavigation({
       boxShadow="0 -4px 24px rgba(0,0,0,0.06), 0 -1px 0 rgba(46,125,50,0.08)"
       mt={{ base: 6, md: compact ? 2 : 4 }}
       pt={{ base: 4, md: compact ? 2 : 4 }}
-      pb="max(16px, env(safe-area-inset-bottom))"
-      px={{ base: 2, sm: 4 }}
+      pb={{
+        base: 'calc(16px + env(safe-area-inset-bottom))',
+        sm: 'max(16px, env(safe-area-inset-bottom))',
+      }}
+      px={{ base: 3, sm: 4 }}
       css={{
-        "@media (max-width: 639px)": {
+        '@media (min-width: 480px) and (max-width: 639px)': {
           paddingInline: 0,
         },
       }}
