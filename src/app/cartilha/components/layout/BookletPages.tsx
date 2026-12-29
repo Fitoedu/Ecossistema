@@ -139,7 +139,12 @@ function LeadText({
   mb?: number | string;
 }) {
   return (
-    <Text fontSize="1rem" color="gray.700" lineHeight="1.75" mb={mb}>
+    <Text
+      fontSize={{ base: "sm", sm: "1rem" }}
+      color="gray.700"
+      lineHeight={{ base: "1.6", sm: "1.75" }}
+      mb={mb}
+    >
       {children}
     </Text>
   );
@@ -190,49 +195,57 @@ export function Callout({
   };
   const s = styles[variant];
   return (
-    <HStack
+    <Box
+      display={{ base: "grid", md: "flex" }}
+      alignItems="flex-start"
+      flexDirection="row"
+      gridTemplateColumns="auto minmax(0, 1fr)"
+      gridTemplateAreas={{ base: '"avatar title" "body body"' }}
       bg={s.bg}
       border={`1px solid ${s.border}`}
-      borderRadius="16px"
+      borderRadius={{ base: "md", md: "16px" }}
       p={
         compact
           ? { base: "12px 14px", sm: "12px 16px" }
           : { base: "16px 18px", sm: "20px 24px" }
       }
       mt={mt}
-      align="flex-start"
-      gap={{ base: 3, sm: 4 }}
+      columnGap={{ base: 3, md: 4 }}
+      rowGap={{ base: 2, md: 4 }}
       w="100%"
       maxW="100%"
       minW={0}
       boxSizing="border-box"
     >
-      <Box flexShrink={0}>
+      <Box gridArea="avatar" flexShrink={0}>
         <Avatar
           src={avatarSrc ?? s.src}
           alt={avatarAlt}
           objectPosition={avatarObjectPosition}
         />
       </Box>
-      <Box flex="1" minW={0}>
+      <Box display={{ base: "contents", md: "block" }} flex="1" minW={0}>
         <Text
+          gridArea="title"
+          alignSelf="center"
           display="block"
-          fontSize={{ base: "0.88rem", sm: "0.95rem" }}
+          fontSize={{ base: "sm", sm: "0.95rem" }}
           fontWeight={titleFontWeight ?? "700"}
-          mb={1}
+          mb={{ base: 0, md: 1 }}
           color={titleColor ?? s.titleColor}
         >
           {title}
         </Text>
         <Text
-          fontSize={{ base: "0.85rem", sm: "0.9rem" }}
-          lineHeight="1.65"
+          gridArea="body"
+          fontSize={{ base: "sm", sm: "0.9rem" }}
+          lineHeight={{ base: "1.6", sm: "1.65" }}
           color="#212121"
         >
           {children}
         </Text>
       </Box>
-    </HStack>
+    </Box>
   );
 }
 
@@ -2627,7 +2640,7 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
         borderRadius="full"
         bg="green.50"
         color="green.800"
-        fontSize="0.78rem"
+        fontSize={{ base: "xs", sm: "0.78rem" }}
         fontWeight="800"
         textAlign="center"
         display="flex"
@@ -2642,7 +2655,11 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
         </Box>
       </Text>
 
-      <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} alignItems="start">
+      <SimpleGrid
+        columns={{ base: 1, md: 2 }}
+        gap={4}
+        alignItems="start"
+      >
         {data.items.map((station, index) => {
           const isExpanded = expandedIndex === index;
           const isStudent = index === data.items.length - 1;
@@ -2666,7 +2683,7 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
               textAlign="left"
               cursor="pointer"
               overflow="hidden"
-              borderRadius="18px"
+              borderRadius={{ base: "md", sm: "18px" }}
               border="1px solid"
               borderColor={
                 isExpanded
@@ -2760,24 +2777,16 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
               {!isStudent && station.credit && (
                 <Text
                   px={3}
-                  mt={1}
-                  fontSize="11px"
-                  color="gray.500"
-                  lineHeight="1.35"
+                  mt={{ base: 0, sm: 1 }}
+                  py={{ base: 1, sm: 0 }}
+                  fontSize={{ base: "xs", sm: "11px" }}
+                  color={{ base: "gray.700", sm: "gray.500" }}
+                  lineHeight={{ base: "1.4", sm: "1.35" }}
                 >
                   {creditParts ? (
                     <>
                       {creditParts[1]}
-                      <Box
-                        as="span"
-                        css={{
-                          "@media (max-width: 639px)": {
-                            whiteSpace: "nowrap",
-                          },
-                        }}
-                      >
-                        {creditParts[2]}
-                      </Box>
+                      <Box as="span">{creditParts[2]}</Box>
                     </>
                   ) : (
                     station.credit
@@ -2786,28 +2795,34 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
               )}
 
               <Box
-                p={{ base: 4, sm: 5 }}
+                p={{ base: 3.5, sm: 5 }}
                 display="flex"
                 flexDirection="column"
                 flex="1"
               >
                 <Flex align="center" justify="space-between" gap={3}>
                   <Text
+                    minW={{ base: 0, sm: "auto" }}
                     fontWeight="800"
-                    fontSize="0.95rem"
+                    fontSize={{ base: "sm", sm: "0.95rem" }}
                     color={isStudent ? "yellow.900" : "green.900"}
                   >
                     {station.name}
                   </Text>
-                  <Text fontSize="1.1rem" color="green.700" aria-hidden="true">
+                  <Text
+                    fontSize="1.1rem"
+                    color="green.700"
+                    flexShrink={{ base: 0, sm: 1 }}
+                    aria-hidden="true"
+                  >
                     {isExpanded ? "−" : "+"}
                   </Text>
                 </Flex>
                 <Text
                   mt={2}
-                  fontSize="0.78rem"
+                  fontSize={{ base: "sm", sm: "0.78rem" }}
                   color="gray.600"
-                  lineHeight="1.55"
+                  lineHeight={{ base: "1.6", sm: "1.55" }}
                 >
                   {station.desc}
                 </Text>
@@ -2817,9 +2832,11 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
                   fontWeight="800"
                   color="green.700"
                   display="inline-flex"
-                  alignItems="center"
+                  alignItems={{ base: "flex-start", sm: "center" }}
                   gap={1.5}
-                  whiteSpace="nowrap"
+                  whiteSpace={{ base: "normal", sm: "nowrap" }}
+                  lineHeight={{ base: "1.3", sm: "normal" }}
+                  minW={{ base: 0, sm: "auto" }}
                 >
                   {isExpanded ? (
                     <ChevronUp size={13} className="shrink-0" aria-hidden="true" />
@@ -2856,7 +2873,8 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
                           display="inline-flex"
                           alignItems="center"
                           gap={1.5}
-                          whiteSpace="nowrap"
+                          whiteSpace={{ base: "normal", sm: "nowrap" }}
+                          lineHeight={{ base: "1.3", sm: "normal" }}
                         >
                           <FlaskConical
                             size={13}
@@ -2867,9 +2885,9 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
                         </Text>
                         <Text
                           mt={1}
-                          fontSize="0.78rem"
+                          fontSize={{ base: "sm", sm: "0.78rem" }}
                           color="gray.700"
-                          lineHeight="1.55"
+                          lineHeight={{ base: "1.6", sm: "1.55" }}
                         >
                           {station.details}
                         </Text>
@@ -2896,7 +2914,8 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
                           display="inline-flex"
                           alignItems="center"
                           gap={1.5}
-                          whiteSpace="nowrap"
+                          whiteSpace={{ base: "normal", sm: "nowrap" }}
+                          lineHeight={{ base: "1.3", sm: "normal" }}
                         >
                           <Sprout
                             size={13}
@@ -2909,9 +2928,9 @@ function ResearchStations({ data }: { data: PageOrgaosData }) {
                         </Text>
                         <Text
                           mt={1}
-                          fontSize="0.78rem"
+                          fontSize={{ base: "sm", sm: "0.78rem" }}
                           color="gray.700"
-                          lineHeight="1.55"
+                          lineHeight={{ base: "1.6", sm: "1.55" }}
                         >
                           {station.impact ?? RESEARCH_STATION_IMPACTS[index]}
                         </Text>
@@ -2985,7 +3004,7 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
         borderRadius="full"
         bg="green.50"
         color="green.800"
-        fontSize="0.78rem"
+        fontSize={{ base: "xs", sm: "0.78rem" }}
         fontWeight="800"
         textAlign="center"
         display="flex"
@@ -3004,7 +3023,11 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
         </Box>
       </Text>
 
-      <SimpleGrid columns={{ base: 1, md: 2 }} gap={4} alignItems="start">
+      <SimpleGrid
+        columns={{ base: 1, md: 2 }}
+        gap={4}
+        alignItems="start"
+      >
         {data.items.map((guardian, index) => {
           const isExpanded = expandedIndex === index;
           const isConsumer = index === data.items.length - 1;
@@ -3027,7 +3050,7 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
               textAlign="left"
               cursor="pointer"
               overflow="hidden"
-              borderRadius="18px"
+              borderRadius={{ base: "md", sm: "18px" }}
               border="1px solid"
               borderColor={
                 isExpanded
@@ -3106,9 +3129,9 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
               {guardian.credit && (
                 <Text
                   mt={1}
-                  px={4}
+                  px={{ base: 3.5, sm: 4 }}
                   fontSize="xs"
-                  color="gray.400"
+                  color={{ base: "gray.700", sm: "gray.400" }}
                   fontStyle="italic"
                   display="block"
                   css={{
@@ -3122,24 +3145,30 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                 </Text>
               )}
 
-              <Box p={{ base: 4, sm: 5 }}>
+              <Box p={{ base: 3.5, sm: 5 }}>
                 <Flex align="center" justify="space-between" gap={3}>
                   <Text
+                    minW={{ base: 0, sm: "auto" }}
                     fontWeight="800"
-                    fontSize="0.95rem"
+                    fontSize={{ base: "sm", sm: "0.95rem" }}
                     color={isConsumer ? "yellow.900" : "green.900"}
                   >
                     {guardian.name}
                   </Text>
-                  <Text fontSize="1.1rem" color="green.700" aria-hidden="true">
+                  <Text
+                    fontSize="1.1rem"
+                    color="green.700"
+                    flexShrink={{ base: 0, sm: 1 }}
+                    aria-hidden="true"
+                  >
                     {isExpanded ? "−" : "+"}
                   </Text>
                 </Flex>
                 <Text
                   mt={2}
-                  fontSize="0.78rem"
+                  fontSize={{ base: "sm", sm: "0.78rem" }}
                   color="gray.600"
-                  lineHeight="1.55"
+                  lineHeight={{ base: "1.6", sm: "1.55" }}
                 >
                   {guardian.desc}
                 </Text>
@@ -3149,9 +3178,11 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                   fontWeight="800"
                   color="green.700"
                   display="inline-flex"
-                  alignItems="center"
+                  alignItems={{ base: "flex-start", sm: "center" }}
                   gap={1.5}
-                  whiteSpace="nowrap"
+                  whiteSpace={{ base: "normal", sm: "nowrap" }}
+                  lineHeight={{ base: "1.3", sm: "normal" }}
+                  minW={{ base: 0, sm: "auto" }}
                 >
                   {isExpanded ? (
                     <ChevronUp
@@ -3195,7 +3226,8 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                           display="inline-flex"
                           alignItems="center"
                           gap={1.5}
-                          whiteSpace="nowrap"
+                          whiteSpace={{ base: "normal", sm: "nowrap" }}
+                          lineHeight={{ base: "1.3", sm: "normal" }}
                         >
                           <ClipboardCheck
                             size={13}
@@ -3206,9 +3238,9 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                         </Text>
                         <Text
                           mt={1}
-                          fontSize="0.78rem"
+                          fontSize={{ base: "sm", sm: "0.78rem" }}
                           color="gray.700"
-                          lineHeight="1.55"
+                          lineHeight={{ base: "1.6", sm: "1.55" }}
                         >
                           {guardian.details}
                         </Text>
@@ -3221,7 +3253,8 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                           display="inline-flex"
                           alignItems="center"
                           gap={1.5}
-                          whiteSpace="nowrap"
+                          whiteSpace={{ base: "normal", sm: "nowrap" }}
+                          lineHeight={{ base: "1.3", sm: "normal" }}
                         >
                           <Target
                             size={13}
@@ -3232,9 +3265,9 @@ function GuardianCards({ data }: { data: PageOrgaosData }) {
                         </Text>
                         <Text
                           mt={1}
-                          fontSize="0.78rem"
+                          fontSize={{ base: "sm", sm: "0.78rem" }}
                           color="gray.700"
-                          lineHeight="1.55"
+                          lineHeight={{ base: "1.6", sm: "1.55" }}
                         >
                           {guardian.impact ?? GUARDIAN_IMPACTS[index]}
                         </Text>

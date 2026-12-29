@@ -434,7 +434,7 @@ export default function BeforeAfterSlider({
         letterSpacing="0.03em"
         userSelect="none"
       >
-        Arraste o divisor ou use as teclas ← → para comparar
+        Arraste o divisor para comparar
       </Text>
     </motion.div>
   )

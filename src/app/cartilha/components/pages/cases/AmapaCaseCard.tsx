@@ -243,7 +243,7 @@ export default function AmapaCaseCard({
       >
         <Box
           position="relative"
-          borderRadius="22px"
+          borderRadius={{ base: 'md', sm: '22px' }}
           overflow="hidden"
           bg="white"
           border="1.5px solid"
@@ -319,19 +319,37 @@ export default function AmapaCaseCard({
               </Box>
             </Box>
           </Box>
-          <Text px={4} pt={2} fontSize="0.62rem" color="gray.500" lineHeight="1.3">
+          <Text
+            px={{ base: 3.5, sm: 4 }}
+            pt={2}
+            fontSize={{ base: 'xs', sm: '0.62rem' }}
+            color={{ base: 'gray.700', sm: 'gray.500' }}
+            lineHeight={{ base: '1.4', sm: '1.3' }}
+            overflowWrap={{ base: 'anywhere', sm: 'normal' }}
+          >
             {item.credit}
           </Text>
 
           {/* ── Rodapé do card (fundo branco) ── */}
-          <Box px={4} pt={3} pb={4} bg="white">
+          <Box px={{ base: 3.5, sm: 4 }} pt={3} pb={4} bg="white">
             {/* Nome científico para leitores sem imagem */}
             <HStack justify="space-between" align="center" mb={3}>
               <Box>
-                <Text fontSize="0.9rem" fontWeight="800" color="gray.800" lineHeight="1.2">
+                <Text
+                  fontSize={{ base: 'sm', sm: '0.9rem' }}
+                  fontWeight="800"
+                  color="gray.800"
+                  lineHeight={{ base: '1.25', sm: '1.2' }}
+                  overflowWrap={{ base: 'anywhere', sm: 'normal' }}
+                >
                   {item.name}
                 </Text>
-                <Text fontSize="0.72rem" color="gray.500" fontStyle="italic">
+                <Text
+                  fontSize={{ base: 'xs', sm: '0.72rem' }}
+                  color={{ base: 'gray.600', sm: 'gray.500' }}
+                  fontStyle="italic"
+                  overflowWrap={{ base: 'anywhere', sm: 'normal' }}
+                >
                   {item.scientificName}
                 </Text>
               </Box>

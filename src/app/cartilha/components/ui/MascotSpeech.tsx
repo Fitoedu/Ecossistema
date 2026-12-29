@@ -139,11 +139,11 @@ export default function MascotSpeech({
       <Box
         display="flex"
         flexDirection={{
-          base: integratedOnMobile ? 'row' : 'column',
+          base: 'column',
           sm: isRight ? 'row-reverse' : 'row',
         }}
         alignItems={{
-          base: integratedOnMobile ? 'center' : 'flex-start',
+          base: 'stretch',
           sm: 'center',
         }}
         gap={{ base: 3, sm: 4 }}
@@ -171,7 +171,7 @@ export default function MascotSpeech({
           <Box
             display="flex"
             flexDirection={{
-              base: integratedOnMobile ? 'column' : 'row',
+              base: 'row',
               sm: 'column',
             }}
             alignItems="center"
@@ -256,9 +256,9 @@ export default function MascotSpeech({
 
               {/* Fala */}
               <Text
-                fontSize={{ base: '0.85rem', sm: '0.9rem' }}
+                fontSize={{ base: 'sm', sm: '0.9rem' }}
                 fontWeight="500"
-                lineHeight="1.75"
+                lineHeight={{ base: '1.6', sm: '1.75' }}
                 color="#1a2e1a"
                 letterSpacing="0.01em"
               >

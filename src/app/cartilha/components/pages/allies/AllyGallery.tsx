@@ -154,7 +154,7 @@ export default function AllyGallery({ items }: { items: AllyCardData[] }) {
     <>
       <SimpleGrid
         templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }}
-        gap={{ base: 3, sm: 4 }}
+        gap={{ base: 2.5, sm: 4 }}
         my={6}
       >
         {items.map((item) => (
@@ -178,8 +178,14 @@ export default function AllyGallery({ items }: { items: AllyCardData[] }) {
             <Box h="150px" w="100%" position="relative" overflow="hidden" bg="green.50">
               <AllyImage item={item} />
             </Box>
-            <Box p={{ base: 3, sm: 4 }} bg="green.50">
-              <Text fontSize={{ base: '0.75rem', sm: '0.86rem' }} fontWeight="800" color="green.900">
+            <Box p={{ base: 3.5, sm: 4 }} bg="green.50">
+              <Text
+                fontSize={{ base: 'sm', sm: '0.86rem' }}
+                fontWeight="800"
+                color="green.900"
+                lineHeight={{ base: '1.25', sm: 'normal' }}
+                textWrap={{ base: 'balance', sm: 'wrap' }}
+              >
                 {item.label}
               </Text>
               <Text mt={1} fontSize="0.64rem" color="gray.600">
