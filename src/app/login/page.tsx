@@ -19,6 +19,7 @@ import { Eye, EyeOff, Leaf } from "lucide-react";
 import { validateEmail, validateSenhaLogin } from "@/lib/validation";
 import { useAuth } from "@/providers/AuthProvider";
 import { logger } from "@/lib/logger";
+import { AuthVideo } from "@/components/auth/AuthVideo";
 
 interface FormState {
   email: string;
@@ -103,9 +104,9 @@ function LoginForm() {
       as="main"
       w="full"
       maxW="26rem"
-      bg="surface"
+      bg="white"
       borderWidth="1px"
-      borderColor="primary.100"
+      borderColor="neutral.200"
       borderRadius="2xl"
       boxShadow="sm"
       p={{ base: 6, md: 8 }}
@@ -249,10 +250,30 @@ function LoginForm() {
 
 export default function Login() {
   return (
-    <Flex minH="100vh" align="center" justify="center" bg="bg" px={4}>
-      <Suspense fallback={null}>
-        <LoginForm />
-      </Suspense>
+    <Flex
+      minH="100vh"
+      align="center"
+      justify="center"
+      position="relative"
+      overflow="hidden"
+      px={{ base: 4, lg: 8 }}
+      py={{ base: 6, md: 8 }}
+    >
+      <AuthVideo />
+      <Flex
+        w="full"
+        maxW="62rem"
+        direction={{ base: "column", md: "row" }}
+        align="center"
+        justify="center"
+        gap={{ base: 6, md: 8 }}
+        position="relative"
+        zIndex="1"
+      >
+        <Suspense fallback={null}>
+          <LoginForm />
+        </Suspense>
+      </Flex>
     </Flex>
   );
 }
