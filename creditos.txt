@@ -1,0 +1,62 @@
+patogenos/bacterias.jpg -> Foto: USDA / APHIS (Domínio Público) link: https://commons.wikimedia.org/wiki/File:Citrus_Canker_(49949888707).jpg
+patogenos/fungos.jpg -> Foto: bjoerns / iNaturalist / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Puccinia_recondita_(11).jpeg
+patogenos/virus.jpg -> Foto: Plant pests and diseases / Wikimedia Commons (CC0 1.0) link: https://commons.wikimedia.org/wiki/File:Papaya_(Carica_papaya)-_Leaf_mosaic_(Papaya_ringspot_virus,_PRSV).jpg
+patogenos/fitoplasmas.jpg -> Foto: Whitney Cranshaw / Bugwood / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:Aster_yellows_symptoms_carrot_2.jpg
+patogenos/nematoides.jpg -> Foto: Jeffrey W. Lotz / Bugwood / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:Root-knot_nematode_(Meloidogyne_enterolobii)_5384315.jpg
+patogenos/protozoarios.jpg -> Foto: Jaskowska et al. (2015) / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Epifluorescence_microscopy_of_Phytomonas_serpens.png
+invasoras/tiririca.jpg -> Foto: Macleay Grass Man / Wikimedia Commons (CC BY 2.0) link: https://commons.wikimedia.org/wiki/File:Cyperus_rotundus_flowerhead_DC1.jpg
+invasoras/capim-colonia.jpg -> Foto: Forest & Kim Starr / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:Starr_061128-1670_Urochloa_mutica.jpg
+invasoras/picao-preto.jpg -> Foto: Juan Carlos Fonseca Mata / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Bidens_pilosa_-_Asteraceae.jpg
+invasoras/buva.jpg -> Foto: Josep Gesti / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Erigeron_bonariensis,_Santa_Coloma_de_Farners.jpg
+aliados/joaninha.jpg -> Foto: Zsolt BRNA / Wikimedia Commons (CC BY-SA 3.0) link: https://commons.wikimedia.org/wiki/File:Seven-spot_ladybird_1.jpg
+aliados/abelha.jpg -> Foto: Ivar Leidus / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Apis_mellifera_-_Brassica_napus_-_Valingu.jpg
+aliados/vespa.jpg -> Foto: Muhammad Mahdi Karim / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:Ichneumonidae_mating.jpg
+aliados/crisopideo.jpg -> Foto: Didier Descouens / Muséum de Toulouse / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:(MHNT)_Chrysoperla_carnea_-_dorsal_view.jpg
+aliados/metarhyzium.jpg -> Foto: CSIRO / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_1253_Greyback_cane_beetle_larva_infected_with_metarhizium.jpg
+aliados/bacillus.jpg -> Foto: Dr. Sahay / Wikimedia Commons (CC BY-SA 3.0) link: https://commons.wikimedia.org/wiki/File:Bacillus_thuringiensis.jpg
+sintomas/manchas-lesoes.jpg -> Foto: Scot Nelson / Wikimedia Commons (CC0 1.0) link: https://commons.wikimedia.org/wiki/File:Cercospora_Leaf_Spot_on_Eggplant.jpg
+sintomas/deformacoes-galhas.jpg -> Foto: Didier Descouens / Muséum de Toulouse / Wikimedia Commons (CC BY-SA 4.0) link: https://commons.wikimedia.org/wiki/File:(MHNT)_Lime_nail_gall_or_bugle_gall_of_European_lime.jpg
+sintomas/murcha-morte-subita.jpg -> Foto: Ed Kurtz / Bugwood.org / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:Allium_sativum_-_Fusarium_wilts,_blights,_rots_and_damping-off_(Genus_Fusarium)_-_Ed_Kurtz,_Bugwood.org.jpg
+sintomas/transmissao-virus.jpg -> Foto: Plant pests and diseases / Wikimedia Commons (CC0 / Domínio Público) link: https://commons.wikimedia.org/wiki/File:Dasheen_mosaic_virus_P2120105.jpg
+quarentenarias/mosca-carambola.jpg -> Foto: Ken Walker / Museum Victoria / Wikimedia Commons (CC BY 3.0) link: https://commons.wikimedia.org/wiki/File:Bactrocera_carambolae_dorsal.jpg
+quarentenarias/macas-certificadas.jpg -> Foto: AS Photography / Wikimedia Commons (CC BY 4.0) link: https://commons.wikimedia.org/wiki/File:Fresh_ripe_apples_on_a_tree_(54015357813).jpg
+pragas/gafanhoto.jpg -> Foto: daksu / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/690632040?size=large
+pragas/pulgao.jpg -> Foto: Jesse Rorabaugh / iNaturalist (CC0) link: https://www.inaturalist.org/photos/10956355?size=original
+pragas/mosca-branca.jpg -> Foto: Mihajlo Tomić / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/96034893?size=original
+pragas/acaro.jpg -> Foto: Wynand Uys / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/579693641?size=original
+pragas/trips.jpg -> Foto: Trevor Van Loon / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/469216967?size=large
+aparelhos/mastigador.jpg -> Foto: Rodolfo Salinas Villarreal / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/88235625?size=large
+aparelhos/picador-sugador.jpg -> Foto: Jorge Íñiguez / iNaturalist (CC BY) link: https://www.inaturalist.org/photos/762732882
+impactos/reducao-producao.jpg -> Foto: Karl Wiggers / Unsplash link: https://unsplash.com/pt-br/fotografias/caules-de-milho-atras-de-plantas-verdes-FvhJ_4xvj1E
+impactos/aumento-custos.jpg -> Foto: Teo Sticea / Unsplash link: https://unsplash.com/pt-br/fotografias/trator-verde-no-campo-verde-da-grama-sob-o-ceu-nublado-durante-o-dia-DTCbPeCF-HY
+impactos/bloqueio-exportacoes.jpg -> Foto: Timelab / Unsplash link: https://unsplash.com/pt-br/fotografias/navio-porta-conteineres-no-porto-industrial-yx20mpDyr2I
+impactos/mudancas-climaticas.jpg -> Foto: 1 1 / Unsplash link: https://unsplash.com/pt-br/fotografias/campo-de-grama-marrom-perto-da-montanha-sob-o-ceu-azul-durante-o-dia-Nl5elP7uznQ
+consequencias/impacto-porto.jpg -> Foto: Unsplash link: https://images.unsplash.com/photo-1578575437130-527eed3abbec
+consequencias/impacto-mercado.jpg -> Foto: Unsplash link: https://images.unsplash.com/photo-1533900298318-6b8da08a523e
+consequencias/impacto-refeicao.jpg -> Foto: Unsplash link: https://images.unsplash.com/photo-1547592180-85f173990554
+consequencias/impacto-ambiente.jpg -> Foto: Unsplash link: https://images.unsplash.com/photo-1518531933037-91b2f5f229cc
+pesquisadores/embrapa-amapa.jpg -> Foto: Divulgação / Embrapa link: https://flickr.com/photos/embrapa/55651254434/in/photostream
+pesquisadores/logo-unifap.png -> Logo institucional: Deivid França 96 / Wikimedia Commons (CC BY 4.0) link: https://commons.wikimedia.org/wiki/File:Bras%C3%A3o_da_Universidade_Federal_do_Amap%C3%A1_(UNIFAP)_com_descri%C3%A7%C3%A3o.png
+pesquisadores/logo-ifap.svg -> Marca oficial: Setec/MEC (Domínio público)
+pesquisadores/iepa-biodiversidade.jpg -> Foto: Adrien Olichon / Unsplash link: https://unsplash.com/pt-br/fotografias/plantas-verdes-exuberantes-dentro-de-uma-estufa-brilhante-Iee5yiusqjQ
+pesquisadores/labfito-pesquis.jpg -> Foto: Fred Miller / Wikimedia Commons (CC BY-SA 2.0) link: https://commons.wikimedia.org/wiki/File:Alejandro_Rojas_Lab_-_50222671567.jpg
+guardioes/guardiao-mapa.jpg -> Foto: Land O'Lakes, Inc. / Unsplash link: https://unsplash.com/pt-br/fotografias/homem-que-trata-plantas-dentro-de-uma-estufa-9cmbLTARQMA
+guardioes/guardiao-vigiagro.png -> Foto: Divulgação / MAPA (gov.br)
+guardioes/guardiao-adap.jpg -> Foto: Aldward Castillo / Unsplash link: https://unsplash.com/pt-br/fotografias/um-homem-de-camisa-branca-e-avental-amarelo-trabalhando-em-bananas-IogUtC0h65c
+guardioes/guardiao-sementes-mudas.jpg -> Foto: Vitor Monthay / Unsplash link: https://unsplash.com/pt-br/fotografias/pessoa-que-segura-a-planta-verde-no-vaso-de-plastico-preto-Gpf84hh6KLI
+guardioes/guardiao-produtor-rural.jpg -> Foto: Dương Trí / Unsplash link: https://unsplash.com/pt-br/fotografias/homem-segurando-cesto-ppE5mjUS8t0
+casos-reais/mosca-carambola.jpg -> Foto: Ken Walker / Museum Victoria
+casos-reais/mosca-carambola-campo.jpg -> Foto: Lenny Worthington / Wikimedia Commons [VERIFICAR LICENÇA] link: https://commons.wikimedia.org/wiki/File:Bactrocera_carambolae_(Drew_%26_Hancock,_1994)_Carambola_Fruit_Fly_(16173326278).jpg
+casos-reais/sintoma-picada.jpg -> Foto: Cristiane Ramos de Jesus / Embrapa Amapá link: https://www.embrapa.br/bme_images/o/184440040o.jpg
+casos-reais/sintoma-larvas.jpg -> Foto: Cristiane Ramos de Jesus / Embrapa Amapá link: https://www.embrapa.br/busca-de-imagens/-/midia/4004001/larva-de-mosca-da-carambola-em-jambo
+casos-reais/vassoura-cupuacu1.jpg -> Foto: Scott Bauer / ARS-USDA link: 
+casos-reais/cupuacu-invasor.jpg -> Foto: Ronaldo Rosa / Embrapa Amapá Oriental link: https://www.embrapa.br/bme_images/o/270040040o.jpg
+casos-reais/sintoma-cupuacu-ramos.jpg -> Foto: Ronaldo Rosa / Embrapa Amapá Oriental link: https://www.embrapa.br/busca-de-imagens/-/midia/6752001/fruto-de-cupuacu-atrofiado-por-vassoura-de-bruxa
+casos-reais/sintoma-cupuacu-frutos.jpg -> Foto: Brantlee Spakes Richter / University of Florida / Bugwood.org
+casos-reais/amarelamento-palmeiras.jpg -> Foto: USDA Forest Service
+casos-reais/palmeiras-invasor.jpg -> Foto: USDA Forest Service / Bugwood.org
+casos-reais/sintoma-palmeiras-folhas.jpg -> Foto: USDA Forest Service / Bugwood.org
+casos-reais/mandioca-invasor.jpg -> Foto: Embrapa Amapá link: https://www.embrapa.br/busca-de-imagens/-/midia/7340001/vassoura-de-bruxa-da-mandioca---planta-jovem
+casos-reais/sintoma-mandioca-necrose.jpg -> Foto: Adilson Lima / Embrapa Amapá link: https://www.embrapa.br/busca-de-imagens/-/midia/6993001/vassoura-de-bruxa-da-mandioca-sintomas---necrose-dos-vasos
+dona-fito.webp -> Ilustração / mascote EducaFito — Elaborado pela equipe do projeto EducaFito
+fundo-floresta.jpg -> Foto: Imagem gerada por IA (Gemini) com curadoria de Mariano Nascimento Santos

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
 import { Box, Text, VStack, HStack } from '@chakra-ui/react'
 import { CheckCircle, XCircle, ChevronRight, Trophy, RotateCcw, Lightbulb } from 'lucide-react'
@@ -55,7 +55,7 @@ const QUESTIONS: Question[] = [
     options: [
       { id: 'a', text: 'IBAMA' },
       { id: 'b', text: 'ANVISA' },
-      { id: 'c', text: 'MAPA — Ministério da Agricultura, Pecuária e Abastecimento' },
+      { id: 'c', text: 'MAPA — Ministério da Agricultura e Pecuária' },
       { id: 'd', text: 'INPE' },
     ],
     correctId: 'c',
@@ -139,9 +139,9 @@ function AnswerCard({
     })
   }, [controls])
 
-  useState(() => {
-    if (status === 'wrong') shake()
-  })
+  useEffect(() => {
+    if (status === 'wrong') void shake()
+  }, [status, shake])
 
   const styles = {
     idle:     { bg: '#FFFFFF',  border: '2px solid #E8EDE9', letterBg: 'rgba(46,125,50,0.08)', letterColor: '#2E7D32', shadow: '0 2px 8px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.9) inset' },
@@ -253,7 +253,6 @@ function ResultScreen({
           w="full"
           borderRadius="24px"
           overflow="hidden"
-          boxShadow="0 16px 48px rgba(0,0,0,0.18)"
         >
           <Box
             bg={tier.bg}
@@ -425,7 +424,6 @@ export default function QuizGamificado() {
   const [revealed,  setRevealed]  = useState(false)
   const [answers,   setAnswers]   = useState<(string | null)[]>(Array(QUESTIONS.length).fill(null))
   const [finished,  setFinished]  = useState(false)
-  const [wrongAnim, setWrongAnim] = useState(false)
 
   const question = QUESTIONS[currentQ]
   const isLast   = currentQ === QUESTIONS.length - 1
@@ -446,11 +444,7 @@ export default function QuizGamificado() {
     newAnswers[currentQ] = selected
     setAnswers(newAnswers)
     setRevealed(true)
-    if (selected !== question.correctId) {
-      setWrongAnim(true)
-      setTimeout(() => setWrongAnim(false), 600)
-    }
-  }, [selected, answers, currentQ, question.correctId])
+  }, [selected, answers, currentQ])
 
   const handleNext = useCallback(() => {
     if (isLast) {
@@ -459,7 +453,6 @@ export default function QuizGamificado() {
       setCurrentQ(q => q + 1)
       setSelected(null)
       setRevealed(false)
-      setWrongAnim(false)
     }
   }, [isLast])
 
@@ -469,7 +462,6 @@ export default function QuizGamificado() {
     setRevealed(false)
     setAnswers(Array(QUESTIONS.length).fill(null))
     setFinished(false)
-    setWrongAnim(false)
   }, [])
 
   if (finished) {
@@ -548,9 +540,9 @@ export default function QuizGamificado() {
               gap={3}
               position="relative"
               overflow="hidden"
+              mb={4}
             >
-              <Box position="absolute" w="80px" h="80px" borderRadius="50%"
-                bg="rgba(255,255,255,0.08)" bottom="-30px" right="-20px" aria-hidden="true" />
+              {/* Cabeçalho verde da pergunta */}
               <Box
                 w="38px" h="38px"
                 bg="rgba(255,255,255,0.15)"
@@ -638,8 +630,8 @@ export default function QuizGamificado() {
               )}
             </AnimatePresence>
           </Box>
-        </motion.div>
-      </AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
 
       <AnimatePresence mode="wait">
         {!revealed ? (
