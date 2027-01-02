@@ -5,6 +5,7 @@ import { useServerInsertedHTML } from "next/navigation"
 import createCache from "@emotion/cache"
 import { CacheProvider } from "@emotion/react"
 import { ChakraProvider } from "@chakra-ui/react"
+import { ColorModeProvider } from "@/components/ui/color-mode"
 import { system } from "@/theme"
 
 type InsertedStyle = {
@@ -83,7 +84,11 @@ export function Provider({ children }: { children: React.ReactNode }) {
 
   return (
     <CacheProvider value={cache}>
-      <ChakraProvider value={system}>{children}</ChakraProvider>
+      <ChakraProvider value={system}>
+        <ColorModeProvider forcedTheme="light" enableSystem={false}>
+          {children}
+        </ColorModeProvider>
+      </ChakraProvider>
     </CacheProvider>
   )
 }
